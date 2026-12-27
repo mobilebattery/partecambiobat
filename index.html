@@ -10,40 +10,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <link rel="icon" type="image/svg+xml" href="icon.svg">
     <link rel="apple-touch-icon" href="icon.svg">
-    <script>
-        // Manifest PWA dinámico para permitir "Instalar aplicación" / "Añadir a pantalla de inicio"
-        (function () {
-            let iconUrl = 'icon.svg';
-            try {
-                if (window.location.protocol.startsWith('http')) {
-                    iconUrl = new URL('icon.svg', window.location.href).href;
-                }
-            } catch (e) {
-                // Fallback seguro en entornos blob: o sandbox
-            }
-            const manifest = {
-                name: 'Parte Cambio de Batería - bateriasadomicilio.es',
-                short_name: 'Baterías',
-                description: 'Parte de cambio de batería a domicilio para coches y motos',
-                start_url: './',
-                display: 'standalone',
-                background_color: '#f4f7f2',
-                theme_color: '#8cc61e',
-                icons: [
-                    {
-                        src: iconUrl,
-                        sizes: '192x192 512x512 any',
-                        type: 'image/svg+xml',
-                        purpose: 'any maskable'
-                    }
-                ]
-            };
-            const link = document.createElement('link');
-            link.rel = 'manifest';
-            link.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
-            document.head.appendChild(link);
-        })();
-    </script>
+    <link rel="manifest" href="manifest.json">
     <title>Parte Cambio de Batería - bateriasadomicilio.es</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -106,22 +73,30 @@
                     </svg>
                 </div>
                 <div class="leading-none truncate">
-                    <div class="text-base sm:text-lg font-extrabold tracking-tight">
+                    <div class="text-sm sm:text-lg font-extrabold tracking-tight">
                         <span class="text-brandDark">baterias</span><span class="text-brandEmerald">a</span><span class="text-brandDark">domicilio</span><span class="text-brandEmerald">.es</span>
                     </div>
                     <p class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-0.5">Parte Cambio de Batería</p>
                 </div>
             </div>
 
-            <!-- Pestañas Parte / Historial -->
-            <div class="flex items-center bg-brandBg border border-brandBorder rounded-xl p-0.5 shrink-0">
-                <button id="tab-form" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-brandEmerald text-black transition">
-                    Parte
+            <!-- Botón Instalar + Pestañas Parte / Historial -->
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button id="btn-install-pwa" type="button" class="flex px-2.5 py-1.5 rounded-lg text-xs font-extrabold bg-brandDark text-white hover:bg-black transition items-center gap-1 shadow-sm active:scale-95" title="Instalar aplicación">
+                    <svg class="w-3.5 h-3.5 text-brandEmerald" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                    </svg>
+                    <span class="hidden sm:inline">Instalar</span>
                 </button>
-                <button id="tab-history" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-brandDark transition flex items-center gap-1">
-                    Hist.
-                    <span id="history-count" class="bg-brandDark text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full">0</span>
-                </button>
+                <div class="flex items-center bg-brandBg border border-brandBorder rounded-xl p-0.5">
+                    <button id="tab-form" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-brandEmerald text-black transition">
+                        Parte
+                    </button>
+                    <button id="tab-history" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-brandDark transition flex items-center gap-1">
+                        Hist.
+                        <span id="history-count" class="bg-brandDark text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full">0</span>
+                    </button>
+                </div>
             </div>
         </div>
         <!-- Barra de progreso -->
@@ -400,6 +375,24 @@
             <div class="flex gap-2 justify-end">
                 <button id="confirm-cancel" type="button" class="px-3.5 py-2 rounded-xl bg-brandBg border border-brandBorder text-brandDark text-xs font-bold active:scale-95 transition">Cancelar</button>
                 <button id="confirm-ok" type="button" class="px-3.5 py-2 rounded-xl bg-red-600 text-white text-xs font-bold active:scale-95 transition">Sí, confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de instalación para iOS / Navegadores sin prompt automático -->
+    <div id="install-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-xs p-4">
+        <div class="bg-white border border-brandBorder rounded-2xl p-5 max-w-xs w-full shadow-2xl space-y-3">
+            <h3 class="text-base font-extrabold text-brandDark">Instalar aplicación</h3>
+            <p id="install-modal-text" class="text-xs text-slate-600 leading-relaxed">
+                En <strong>iPhone/iPad (Safari)</strong>:<br>
+                1. Pulsa el botón <strong>Compartir</strong>.<br>
+                2. Baja y pulsa <strong>«Añadir a pantalla de inicio»</strong>.<br>
+                3. Pulsa <strong>Añadir</strong>.<br><br>
+                En <strong>Android (Chrome)</strong>:<br>
+                Pulsa el menú <strong>⋮</strong> y selecciona <strong>«Instalar aplicación»</strong> o <strong>«Añadir a pantalla de inicio»</strong>.
+            </p>
+            <div class="flex justify-end">
+                <button id="install-modal-close" type="button" class="px-4 py-2 rounded-xl bg-brandEmerald text-black text-xs font-extrabold active:scale-95 transition">Entendido</button>
             </div>
         </div>
     </div>
@@ -809,11 +802,11 @@
                 const tabForm = document.getElementById('tab-form');
                 const tabHist = document.getElementById('tab-history');
                 if (isForm) {
-                    tabForm.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-brandEmerald text-black transition';
-                    tabHist.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-brandDark transition flex items-center gap-1';
+                    tabForm.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold bg-brandEmerald text-black transition';
+                    tabHist.className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold text-brandDark transition flex items-center gap-1';
                 } else {
-                    tabForm.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-brandDark transition';
-                    tabHist.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-brandEmerald text-black transition flex items-center gap-1';
+                    tabForm.className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold text-brandDark transition';
+                    tabHist.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold bg-brandEmerald text-black transition flex items-center gap-1';
                     renderHistory();
                 }
             }
@@ -930,12 +923,10 @@
             }
 
             function updateUI() {
-                // Tipo vehículo
                 document.getElementById('btn-tipo-coche').classList.toggle('chip-active', state.tipo === 'Coche');
                 document.getElementById('btn-tipo-moto').classList.toggle('chip-active', state.tipo === 'Moto');
                 document.getElementById('lbl-vehiculo-preview').textContent = getVehiculoText();
 
-                // Inputs
                 document.getElementById('f-marca-manual').value = state.marcaManual || '';
                 document.getElementById('f-modelo-manual').value = state.modeloManual || '';
                 document.getElementById('f-matricula').value = state.matricula || '';
@@ -953,14 +944,12 @@
                 document.getElementById('f-bat-nueva-manual').value = state.batNuevaManual || '';
                 document.getElementById('f-importe-num').value = state.importe || '';
 
-                // Botones toggle
                 document.querySelectorAll('[data-toggle]').forEach(btn => {
                     const key = btn.dataset.toggle;
                     const val = btn.dataset.val;
                     btn.classList.toggle('chip-active', state[key] === val);
                 });
 
-                // Progreso
                 const checks = [
                     Boolean(state.marca),
                     Boolean(state.matricula),
@@ -983,7 +972,6 @@
                 document.getElementById('progress-text').textContent = `${done} / 16 completados`;
                 document.getElementById('progress-bar').style.width = `${Math.round((done / 16) * 100)}%`;
 
-                // Vista previa
                 document.getElementById('preview-text').textContent = buildInvestelText();
                 saveDraft();
             }
@@ -1105,6 +1093,53 @@
                 document.body.removeChild(ta);
             }
 
+            // --- INSTALACIÓN PWA ---
+            let deferredPrompt = null;
+            const installBtn = document.getElementById('btn-install-pwa');
+            const installModal = document.getElementById('install-modal');
+
+            // Ocultar botón si ya se está ejecutando instalada (standalone)
+            if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
+                installBtn.classList.add('hidden');
+            }
+
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPrompt = e;
+            });
+
+            window.addEventListener('appinstalled', () => {
+                deferredPrompt = null;
+                installBtn.classList.add('hidden');
+                showToast('¡Aplicación instalada!');
+            });
+
+            installBtn.addEventListener('click', async () => {
+                if (deferredPrompt) {
+                    deferredPrompt.prompt();
+                    const { outcome } = await deferredPrompt.userChoice;
+                    if (outcome === 'accepted') {
+                        deferredPrompt = null;
+                        installBtn.classList.add('hidden');
+                    }
+                } else {
+                    installModal.classList.remove('hidden');
+                    installModal.classList.add('flex');
+                }
+            });
+
+            document.getElementById('install-modal-close').addEventListener('click', () => {
+                installModal.classList.add('hidden');
+                installModal.classList.remove('flex');
+            });
+
+            // Registro de Service Worker real (sw.js) en GitHub Pages / https
+            if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+                window.addEventListener('load', () => {
+                    navigator.serviceWorker.register('./sw.js').catch(() => {});
+                });
+            }
+
             // --- EVENTOS ---
             document.getElementById('tab-form').addEventListener('click', () => switchTab('form'));
             document.getElementById('tab-history').addEventListener('click', () => switchTab('history'));
@@ -1156,7 +1191,6 @@
                 updateUI();
             });
 
-            // Inputs de texto
             const bindings = [
                 ['f-marca-manual', 'marcaManual'],
                 ['f-modelo-manual', 'modeloManual'],
@@ -1180,7 +1214,6 @@
                 });
             });
 
-            // Botones rápidos (rellenan input)
             document.querySelectorAll('[data-quick]').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const targetId = btn.dataset.quick;
@@ -1191,7 +1224,6 @@
                 });
             });
 
-            // Botones toggle (Sí / No / OK / etc.)
             document.querySelectorAll('[data-toggle]').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const key = btn.dataset.toggle;
@@ -1201,7 +1233,6 @@
                 });
             });
 
-            // Acciones principales
             document.getElementById('btn-copy-main').addEventListener('click', () => copyText(buildInvestelText()));
             document.getElementById('btn-save-history').addEventListener('click', addCurrentToHistory);
 
