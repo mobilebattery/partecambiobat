@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#8cc61e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Cambio Batería">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Parte Cambio de Batería - bateriasadomicilio.es</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        brandBg: '#f4f7f1',
+                        brandCard: '#ffffff',
+                        brandCardLight: '#f8fafc',
+                        brandBorder: '#d9e2d5',
+                        brandEmerald: '#8cc61e',
+                        brandEmeraldDark: '#74a814',
+                        brandDark: '#4d4d4d',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html, body {
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: contain;
+        }
+        /* Fondo en mosaico de baterías verdes sin iconos */
+        .bg-battery-mosaic {
+            background-color: #f4f7f2;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='64' viewBox='0 0 96 64'%3E%3Cg fill='%2384bd00' fill-opacity='0.11'%3E%3Crect x='10' y='14' width='32' height='20' rx='3'/%3E%3Crect x='15' y='10' width='6' height='4' rx='1'/%3E%3Crect x='31' y='10' width='6' height='4' rx='1'/%3E%3Crect x='58' y='38' width='32' height='20' rx='3'/%3E%3Crect x='63' y='34' width='6' height='4' rx='1'/%3E%3Crect x='79' y='34' width='6' height='4' rx='1'/%3E%3C/g%3E%3C/svg%3E");
+            background-repeat: repeat;
+        }
+        .safe-bottom {
+            padding-bottom: max(0.85rem, env(safe-area-inset-bottom));
+        }
+        .chip-active {
+            background-color: #8cc61e !important;
+            color: #000000 !important;
+            border-color: #74a814 !important;
+            font-weight: 700 !important;
+        }
+    </style>
+</head>
+<body class="bg-battery-mosaic text-brandDark font-sans min-h-screen antialiased pb-28">
+
+    <!-- Cabecera fija corporativa bateriasadomicilio.es -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-brandBorder shadow-sm">
+        <div class="max-w-lg mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <!-- Logo estilizado -->
+            <div class="flex items-center gap-2 min-w-0">
+                <div class="w-9 h-7 rounded-md bg-brandEmerald relative flex items-center justify-center shrink-0 shadow-sm">
+                    <span class="w-1.5 h-1 bg-brandEmerald absolute -top-1 left-1.5 rounded-t-sm"></span>
+                    <span class="w-1.5 h-1 bg-brandEmerald border border-brandEmerald absolute -top-1 right-1.5 rounded-t-sm bg-white"></span>
+                    <svg class="w-5 h-5 text-black" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/>
+                    </svg>
+                </div>
+                <div class="leading-none truncate">
+                    <div class="text-base sm:text-lg font-extrabold tracking-tight">
+                        <span class="text-brandDark">baterias</span><span class="text-brandEmerald">a</span><span class="text-brandDark">domicilio</span><span class="text-brandEmerald">.es</span>
+                    </div>
+                    <p class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-0.5">Parte Cambio de Batería</p>
+                </div>
+            </div>
+
+            <!-- Pestañas Parte / Historial -->
+            <div class="flex items-center bg-brandBg border border-brandBorder rounded-xl p-0.5 shrink-0">
+                <button id="tab-form" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-brandEmerald text-black transition">
+                    Parte
+                </button>
+                <button id="tab-history" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-brandDark transition flex items-center gap-1">
+                    Hist.
+                    <span id="history-count" class="bg-brandDark text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full">0</span>
+                </button>
+            </div>
+        </div>
+        <!-- Barra de progreso -->
+        <div class="h-1 w-full bg-brandBorder/60">
+            <div id="progress-bar" class="h-full bg-brandEmerald transition-all duration-300" style="width: 0%;"></div>
+        </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="max-w-lg mx-auto px-3.5 pt-3.5 space-y-3">
+
+        <!-- VISTA: FORMULARIO DEL PARTE -->
+        <div id="view-form" class="space-y-3">
+
+            <!-- Barra de estado y limpiar -->
+            <div class="flex items-center justify-between px-1">
+                <div class="flex items-center gap-2">
+                    <span class="text-xs font-bold text-brandDark" id="progress-text">0 / 16 completados</span>
+                </div>
+                <button id="btn-reset-form" type="button" class="text-xs font-bold text-red-600 hover:text-red-700 px-2.5 py-1 rounded-lg bg-red-50 border border-red-200 active:scale-95 transition">
+                    Limpiar parte
+                </button>
+            </div>
+
+            <!-- 1. VEHÍCULO -->
+            <section class="bg-white border border-brandBorder rounded-2xl p-3.5 shadow-sm space-y-3">
+                <div class="flex items-center justify-between">
+                    <label class="text-xs font-extrabold uppercase tracking-wide text-brandDark">1. Vehículo</label>
+                    <span class="text-[11px] font-semibold text-brandEmeraldDark" id="lbl-vehiculo-preview"></span>
+                </div>
+                <!-- Selector Coche / Moto -->
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" id="btn-tipo-coche" data-tipo="Coche" class="py-2.5 px-3 rounded-xl border border-brandBorder bg-brandCardLight text-brandDark font-bold text-sm flex items-center justify-center gap-2 transition active:scale-95 chip-active">
+                        🚗 Coche
+                    </button>
+                    <button type="button" id="btn-tipo-moto" data-tipo="Moto" class="py-2.5 px-3 rounded-xl border border-brandBorder bg-brandCardLight text-brandDark font-bold text-sm flex items-center justify-center gap-2 transition active:scale-95">
+                        🏍️ Moto
+                    </button>
+                </div>
+                <!-- Desplegables Marca y Modelo -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <div>
+                        <label for="f-marca" class="block text-[11px] font-bold text-slate-500 mb-1">Marca</label>
+                        <select id="f-marca" class="w-full rounded-xl border border-brandBorder bg-brandCardLight px-3 py-2.5 text-sm font-medium text-brandDark focus:outline-none focus:ring-2 focus:ring-brandEmerald">
+                            <option value="">Selecciona marca...</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="f-modelo" class="block text-[11px] font-bold text-slate-500 mb-1">Modelo (2000–2026)</label>
+                        <select id="f-modelo" class="w-full rounded-xl border border-brandBorder bg-brandCardLight px-3 py-2.5 text-sm font-medium text-brandDark focus:outline-none focus:ring-2 focus:ring-brandEmerald" disabled>
+                            <option value="">Primero elige marca</option>
+                        </select>
+                    </div>
+                </div>
+                <input id="f-marca-manual" type="text" placeholder="Escribe la marca..." class="hidden w-full rounded-xl border border-brandBorder bg-brandCardLight px-3 py-2.5 text-sm text-brandDark focus:outline-none focus:ring-2 focus:ring-brandEmerald">
+                <input id="f-modelo-manual" type="text" placeholder="Escribe el modelo..." class="hidden w-full rounded-xl border border-brandBorder bg-brandCardLight px-3 py-2.5 text-sm text-brandDark focus:outline-none focus:ring-2 focus:ring-brandEmerald">
+            </section>
+
+            <!-- 2. MATRÍCULA & 3. KM -->
+            <div class="grid grid-cols-2 gap-2.5">
+                <section class="bg-white border border-brandBorder rounded-2xl p-3.5 shadow-sm space-y-1.5">
+                    <label for="f-matricula" class="block text-xs font-extrabold uppercase tracking-wide text-brandDark">2. Matrícula</label>
+                    <input id="f-matricula" type="text" autocapitalize="characters" placeholder="Ej: 1234 ABC" class="w-full rounded-xl border border-brandBorder bg-brandCardLight px-3 py-2.5 text-sm font-bold uppercase text-brandDark focus:outline-none focus:ring-2 focus:ring-brandEmerald">
+                </section>
+                <section class="bg-white border border-brandBorder rounded-2xl p-3.5 shadow-sm space-y-1.5">
+                    <label for="f-km" class="block text-xs font-extrabold uppercase tracking-wide text-brandDark">3. KM</label>
+                    <input id="f-km" type="number" inputmode="numeric" placeholder="Ej: 145000" class="w-full rounded-xl border border-brandBorder bg-brandCardLight px-3 py-2.5 text-sm font-bold text-brandDark focus:outline-none focus:ring-2 focus:ring-brandEmerald">
+                </section>
+            </div>
+
+            <!-- 4. BAT. ACTUAL -->
+            <section class="bg-white border border-brandBorder rounded-2xl p-3.5 shadow-sm space-y-2">
+                <label class="block text-xs font-extrabold uppercase tracking-wide text-brandDark">4. Bat. Actual</label>
+                <input id="f-bat-actual-modelo" type="text" placeholder="Batería que lleva, modelo y amperaje (Ej: Varta E11 74Ah)" class="w-full rounded-xl border border-brandBorder bg-brandCardLight px-3 py-2.5 text-sm text-brandDark focus:outline-none focus:ring-2 focus:ring-brandEmerald">
+                <div class="flex flex-wrap gap-1.5">
+                    <button type="button" data-quick="f-bat-actual-estado" data-val="Muerta / No arranca" class="px-2.5 py-1.5 rounded-lg border border-brandBorder bg-brandCardLight text-xs font-semibold text-brandDark active:scale-95 transition">Muerta</button>
+                    <button type="button" data-quick="f-bat-actual-estado" data-val="Descargada (<11.8V)" class="px-2.5 py-1.5 rounded-lg border border-brandBorder bg-brandCardLight text-xs font-semibold text-brandDark active:scale-95 transition">Descargada</button>
+                    <button type="button" data-quick="f-bat-actual-estado" data-val="Para sustituir" class="px-2.5 py-1.5 rounded-lg border border-brandBorder bg-brandCardLight text-xs font-semibold text-brandDark active:scale-95 transition">Para sustituir</button>
+                    <button type="button" data-quick="f-bat-actual-estado" data-val="Cortocircuitada" class="px-2.5 py-1.5 rounded-lg border border-brandBorder bg-brandCardLight text-xs font-semibold text-brandDark active:scale-95 transition">Cortocircuitada</button>
+                </div>
+                <input id="f-bat-actual-estado" type="text" placeholder="Estado de la batería actual (Ej: 10.4V, para sustituir)" class="w-full rounded-xl border border-brandBorder bg-brandCardLight px-3 py-2.5 text-sm text-brandDark focus:outline-none focus:ring-2 focus:ring-brandEmerald">
+            </section>
+
+            <!-- 5. ALTERNADOR -->
+            <section class="bg-white border border-brandBorder rounded-2xl p-3.5 shadow-sm space-y-2">
+                <label class="block text-xs font-extrabold uppercase tracking-wide text-brandDark">5. Alternador</label>
+                <div class="flex flex-wrap gap-1.5">
+                    <button type="button" data-quick="f-alternador" data-val="OK >14,2V" class="px-3 py-1.5 rounded-lg border border-brandBorder bg-brandCardLight text-xs font-semibold text-brandDark active:scale-95 transition">OK >14,2V</button>
+                    <button type="button" data-quick="f-alternador" data-val="BAJO <13,3V" class="px-3 py-1.5 rounded-lg border border-brandBorder bg-brandCardLight text-xs font-semibold text-brandDark active:scale-95 transition">BAJO <13,3V</button>
+                    <button type="button" data-quick="f-alternador" data-val="Carga correcta" class="px-3 py-1.5 rounded-lg border border-brandBorder bg-brandCardLight text-xs font-semibold text-brandDark active:scale-95 transition">Carga correcta</button>
+                </div>
+                <input id="f-alternador" type="text" placeholder="Ej: OK 14,3V" class="w-full rounded-xl border border-brandBorder bg-brandCardLight px-3 py-2.5 text-sm text-brandDark focus:outline-none focus:ring-2 focus:ring-brandEmerald">
+            </section>
+
+            <!-- 6. CONSUMO(A) -->
+            <section class="bg-white border border-brandBorder rounded-2xl p-3.5 shadow-sm space-y-2">
+                <label class="block text-xs font-extrabold uppercase tracking-wide text-brandDark">6. Consumo (A)</label>
+                <div class="flex flex-wrap gap-1.5">
+                    <button type="button" data-quick="f-consumo" data-val="0.02A (OK)" class="px-3 py-1.5 rounded-lg border border-brandBorder bg-brandCardLight text-xs font-semibold text-brandDark active:scale-95 transition">0.02A (OK)</button>
+                    <button type="button" data-quick="f-consumo" data-val="0.04A (OK)" class="px-3 py-1.5 rounded-lg border border-brandBorder bg-brandCardLight text-xs font-semibold text-brandDark active:scale-95 transition">0.04A (OK)</button>
+                    <button type="button" data-quick="f-consumo" data-val="Alto (>0.08A)" class="px-3 py-1.5 rounded-lg border border-brandBorder bg-brandCardLight text-xs font-semibold text-brandDark active:scale-95 transition">Alto (>0.08A)</button>
+                </div>
+                <input id="f-consumo" type="text" placeholder="Ej: 0.03A (OK)" class="w-full rounded-xl border border-brandBorder bg-brandCardLight px-3 py-2.5 text-sm text-brandDark focus:outline-none focus:ring-2 focus:ring-brandEmerald">
+            </section>
+
+            <!-- 7. FALLOS -->
+            <section class="bg-white border border-brandBorder rounded-2xl p-3.5 shadow-sm space-y-2">
+                <label class="block text-xs font-extrabold uppercase tracking-wide text-brandDark">7. Fallos</label>
+                <div class="flex flex-wrap gap-1.5">
+                    <button type="button" data-quick="f-fallos" data-val="Sin fallos" class="px-3 py-1.5 rounded-lg border border-brandBorder bg-brandCardLight text-xs font-semibold text-brandDark active:scale-95 transition">Sin fallos</button>
+                    <button type="button" data-quick="f-fallos" data-val="Testigos en cuadro" class="px-3 py-1.5 rounded-lg border border-brandBorder bg-brandCardLight text-xs font-semibold text-brandDark active:scale-95 transition">Testigos en cuadro</button>
+                    <button type="button" data-quick="f-fallos" data-val="Fallo eléctrico" class="px-3 py-1.5 rounded-lg border border-brandBorder bg-brandCardLight text-xs font-semibold text-brandDark active:scale-95 transition">Fallo eléctrico</button>
+                </div>
+                <input id="f-fallos" type="text" placeholder="Observaciones de fallos..." class="w-full rounded-xl border border-brandBorder bg-brandCardLight px-3 py-2.5 text-sm text-brandDark focus:outline-none focus:ring-2 focus:ring-brandEmerald">
+            </section>
+
+            <!-- 8. DAÑOS AL CAMBIAR BATERÍA -->
+            <section class="bg-white border border-brandBorder rounded-2xl p-3.5 shadow-sm space-y-2">
+                <label class="block text-xs font-extrabold uppercase tracking-wide text-brandDark">8. Daños al cambiar batería</label>
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" data-toggle="danos" data-val="Sin daños" class="py-2.5 rounded-xl border border-brandBorder bg-brandCardLight text-xs font-bold text-brandDark active:scale-95 transition">Sin daños</button>
+                    <button type="button" data-toggle="danos" data-val="Si se produce" class="py-2.5 rounded-xl border border-brandBorder bg-brandCardLight text-xs font-bold text-brandDark active:scale-95 transition">Sí se produce</button>
+                </div>
+                <input id="f-danos-detalle" type="text" placeholder="Describe los daños producidos..." class="hidden w-full rounded-xl border border-brandBorder bg-brandCardLight px-3 py-2.5 text-sm text-brandDark focus:outline-none focus:ring-2 focus:ring-brandEmerald">
+            </section>
+
+            <!-- 9. START-STOP -->
+            <section class="bg-white border border-brandBorder rounded-2xl p-3.5 shadow-sm space-y-2">
+                <label class="block text-xs font-extrabold uppercase tracking-wide text-brandDark">9. Start-Stop</label>
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" data-toggle="startstop" data-val="Sí" class="py-2.5 rounded-xl border border-brandBorder bg-brandCardLight text-xs font-bold text-brandDark active:scale-95 transition">Sí</button>
+                    <button type="button" data-toggle="startstop" data-val="No" class="py-2.5 rounded-xl border border-brandBorder bg-brandCardLight text-xs font-bold text-brandDark active:scale-95 transition">No</button>
+                </div>
+            </section>
+
+            <!-- 10. CODIFICACIÓN -->
+            <section class="bg-white border border-brandBorder rounded-2xl p-3.5 shadow-sm space-y-2">
+                <label class="block text-xs font-extrabold uppercase tracking-wide text-brandDark">10. Codificación</label>
+                <div class="flex flex-wrap gap-1.5">
+                    <button type="button" data-quick="f-codificacion" data-val="OK" class="px-4 py-1.5 rounded-lg border border-brandBorder bg-brandCardLight text-xs font-semibold text-brandDark active:scale-95 transition">OK</button>
+                </div>
+                <input id="f-codificacion" type="text" placeholder="OK o indicar fallos que salen tras cambiar la batería..." class="w-full rounded-xl border border-brandBorder bg-brandCardLight px-3 py-2.5 text-sm text-brandDark focus:outline-none focus:ring-2 focus:ring-brandEmerald">
+            </section>
+
+            <!-- 11. ELEVALUNAS (Sistema Confort) -->
+            <section class="bg-white border border-brandBorder rounded-2xl p-3.5 shadow-sm space-y-2">
+                <label class="block text-xs font-extrabold uppercase tracking-wide text-brandDark">11. Elevalunas (Sistema Confort)</label>
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" data-toggle="elevalunas" data-val="OK" class="py-2.5 rounded-xl border border-brandBorder bg-brandCardLight text-xs font-bold text-brandDark active:scale-95 transition">OK</button>
+                    <button type="button" data-toggle="elevalunas" data-val="NO" class="py-2.5 rounded-xl border border-brandBorder bg-brandCardLight text-xs font-bold text-brandDark active:scale-95 transition">NO</button>
+                </div>
+            </section>
+
+            <!-- 12. ESPEJOS PLEGABLES -->
+            <section class="bg-white border border-brandBorder rounded-2xl p-3.5 shadow-sm space-y-2">
+                <label class="block text-xs font-extrabold uppercase tracking-wide text-brandDark">12. Espejos Plegables</label>
+                <div class="grid grid-cols-3 gap-1.5">
+                    <button type="button" data-toggle="espejos" data-val="OK" class="py-2.5 rounded-xl border border-brandBorder bg-brandCardLight text-xs font-bold text-brandDark active:scale-95 transition">Sí - OK</button>
+                    <button type="button" data-toggle="espejos" data-val="No funciona" class="py-2.5 rounded-xl border border-brandBorder bg-brandCardLight text-xs font-bold text-brandDark active:scale-95 transition">No funciona</button>
+                    <button type="button" data-toggle="espejos" data-val="No dispone" class="py-2.5 rounded-xl border border-brandBorder bg-brandCardLight text-xs font-bold text-brandDark active:scale-95 transition">No dispone</button>
+                </div>
+            </section>
+
+            <!-- 13. PORTÓN TRASERO ELÉCTRICO -->
+            <section class="bg-white border border-brandBorder rounded-2xl p-3.5 shadow-sm space-y-2">
+                <label class="block text-xs font-extrabold uppercase tracking-wide text-brandDark">13. Portón Trasero Eléctrico</label>
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" data-toggle="porton" data-val="Sí - OK" class="py-2.5 rounded-xl border border-brandBorder bg-brandCardLight text-xs font-bold text-brandDark active:scale-95 transition">Sí - OK</button>
+                    <button type="button" data-toggle="porton" data-val="No dispone" class="py-2.5 rounded-xl border border-brandBorder bg-brandCardLight text-xs font-bold text-brandDark active:scale-95 transition">No dispone</button>
+                </div>
+            </section>
+
+            <!-- 14. RADIO -->
+            <section class="bg-white border border-brandBorder rounded-2xl p-3.5 shadow-sm space-y-2">
+                <label class="block text-xs font-extrabold uppercase tracking-wide text-brandDark">14. Radio</label>
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" data-toggle="radio" data-val="OK" class="py-2.5 rounded-xl border border-brandBorder bg-brandCardLight text-xs font-bold text-brandDark active:scale-95 transition">OK</button>
+                    <button type="button" data-toggle="radio" data-val="Con código" class="py-2.5 rounded-xl border border-brandBorder bg-brandCardLight text-xs font-bold text-brandDark active:scale-95 transition">Con código</button>
+                </div>
+                <input id="f-radio-detalle" type="text" placeholder="Ej: Código puesto y radio configurada" class="hidden w-full rounded-xl border border-brandBorder bg-brandCardLight px-3 py-2.5 text-sm text-brandDark focus:outline-none focus:ring-2 focus:ring-brandEmerald">
+            </section>
+
+            <!-- 15. BATERÍA NUEVA -->
+            <section class="bg-white border border-brandBorder rounded-2xl p-3.5 shadow-sm space-y-2">
+                <div class="flex items-center justify-between">
+                    <label class="block text-xs font-extrabold uppercase tracking-wide text-brandDark">15. Batería Nueva</label>
+                    <span id="lbl-bat-tipo" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-brandEmerald/20 text-brandEmeraldDark">Catálogo Coche</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <div>
+                        <label for="f-bat-marca" class="block text-[11px] font-bold text-slate-500 mb-1">Marca</label>
+                        <select id="f-bat-marca" class="w-full rounded-xl border border-brandBorder bg-brandCardLight px-3 py-2.5 text-sm font-medium text-brandDark focus:outline-none focus:ring-2 focus:ring-brandEmerald">
+                            <option value="">Selecciona marca...</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="f-bat-modelo" class="block text-[11px] font-bold text-slate-500 mb-1">Modelo / Precio</label>
+                        <select id="f-bat-modelo" class="w-full rounded-xl border border-brandBorder bg-brandCardLight px-3 py-2.5 text-sm font-medium text-brandDark focus:outline-none focus:ring-2 focus:ring-brandEmerald" disabled>
+                            <option value="">Primero elige marca</option>
+                        </select>
+                    </div>
+                </div>
+                <input id="f-bat-nueva-manual" type="text" placeholder="Escribe marca y modelo de batería..." class="hidden w-full rounded-xl border border-brandBorder bg-brandCardLight px-3 py-2.5 text-sm text-brandDark focus:outline-none focus:ring-2 focus:ring-brandEmerald">
+            </section>
+
+            <!-- 16. IMPORTE Y MEDIO DE PAGO -->
+            <section class="bg-white border border-brandBorder rounded-2xl p-3.5 shadow-sm space-y-2.5">
+                <label class="block text-xs font-extrabold uppercase tracking-wide text-brandDark">16. Importe y Medio de Pago</label>
+                <div class="relative">
+                    <input id="f-importe-num" type="number" step="1" inputmode="numeric" placeholder="Importe" class="w-full rounded-xl border border-brandBorder bg-brandCardLight pl-3 pr-10 py-2.5 text-base font-extrabold text-brandDark focus:outline-none focus:ring-2 focus:ring-brandEmerald">
+                    <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-base font-black text-brandEmeraldDark">€</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                    <button type="button" data-toggle="pago" data-val="Tarjeta" class="py-2.5 rounded-xl border border-brandBorder bg-brandCardLight text-xs font-bold text-brandDark active:scale-95 transition">Tarjeta</button>
+                    <button type="button" data-toggle="pago" data-val="Efectivo" class="py-2.5 rounded-xl border border-brandBorder bg-brandCardLight text-xs font-bold text-brandDark active:scale-95 transition">Efectivo</button>
+                    <button type="button" data-toggle="pago" data-val="Transferencia" class="py-2.5 rounded-xl border border-brandBorder bg-brandCardLight text-xs font-bold text-brandDark active:scale-95 transition">Transferencia</button>
+                </div>
+            </section>
+
+            <!-- Vista previa colapsable Investelmobile -->
+            <details class="bg-white border border-brandBorder rounded-2xl p-3.5 shadow-sm">
+                <summary class="text-xs font-extrabold text-brandDark cursor-pointer select-none flex items-center justify-between">
+                    <span>Ver texto exacto para Investel</span>
+                    <span class="text-brandEmeraldDark text-[11px]">Desplegar ▼</span>
+                </summary>
+                <pre id="preview-text" class="mt-3 p-3 rounded-xl bg-brandBg border border-brandBorder text-xs font-mono text-brandDark whitespace-pre-wrap leading-relaxed"></pre>
+            </details>
+
+        </div>
+
+        <!-- VISTA: HISTORIAL -->
+        <div id="view-history" class="hidden space-y-3">
+            <div class="flex items-center justify-between px-1">
+                <h2 class="text-sm font-extrabold text-brandDark">Historial de servicios</h2>
+                <button id="btn-clear-history" type="button" class="text-xs font-bold text-red-600 px-2.5 py-1 rounded-lg bg-red-50 border border-red-200 active:scale-95 transition">
+                    Vaciar todo
+                </button>
+            </div>
+            <div id="history-list" class="space-y-2.5"></div>
+            <div id="history-empty" class="text-center py-12 bg-white border border-brandBorder rounded-2xl text-slate-400 text-xs font-medium">
+                Todavía no hay servicios guardados.
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Barra de acciones fija inferior -->
+    <footer class="fixed bottom-0 left-0 right-0 z-20 bg-white/95 backdrop-blur border-t border-brandBorder px-3.5 pt-3 safe-bottom shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
+        <div class="max-w-lg mx-auto flex gap-2.5">
+            <button id="btn-save-history" type="button" class="px-4 py-3.5 rounded-2xl bg-brandBg border border-brandBorder text-brandDark font-bold text-sm active:scale-95 transition flex items-center justify-center gap-1.5 shrink-0">
+                <svg class="w-4 h-4 text-brandEmeraldDark" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 16v2a2 2 0 01-2 2H5a2 2 0 01-2-2v-7a2 2 0 012-2h2m3-4H9a2 2 0 00-2 2v7a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-1m-1 4l-3 3m0 0l-3-3m3 3V3"></path>
+                </svg>
+                Guardar
+            </button>
+            <button id="btn-copy-main" type="button" class="flex-1 py-3.5 rounded-2xl bg-brandEmerald hover:bg-brandEmeraldDark text-black font-extrabold text-sm sm:text-base tracking-wide shadow-md shadow-lime-500/25 active:scale-[0.98] transition flex items-center justify-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                COPIAR INVESTEL
+            </button>
+        </div>
+    </footer>
+
+    <!-- Toast flotante -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
+        <div id="toast-box" class="bg-brandEmerald text-black font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-xl whitespace-nowrap"></div>
+    </div>
+
+    <!-- Modal de confirmación -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-xs p-4">
+        <div class="bg-white border border-brandBorder rounded-2xl p-5 max-w-xs w-full shadow-2xl space-y-4">
+            <h3 id="confirm-title" class="text-base font-extrabold text-brandDark"></h3>
+            <p id="confirm-msg" class="text-xs text-slate-600 leading-relaxed"></p>
+            <div class="flex gap-2 justify-end">
+                <button id="confirm-cancel" type="button" class="px-3.5 py-2 rounded-xl bg-brandBg border border-brandBorder text-brandDark text-xs font-bold active:scale-95 transition">Cancelar</button>
+                <button id="confirm-ok" type="button" class="px-3.5 py-2 rounded-xl bg-red-600 text-white text-xs font-bold active:scale-95 transition">Sí, confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const DRAFT_KEY = 'bateria_draft_v3';
+            const HISTORY_KEY = 'bateria_history_v3';
+
+            // --- BASE DE DATOS DE VEHÍCULOS (2000–2026) ---
+            const VEHICLE_DATA = {
+                Coche: {
+                    'Abarth': ['500', '500C', '500e', '595', '600e', '695', 'Grande Punto', 'Punto Evo', '124 Spider'],
+                    'Alfa Romeo': ['147', '156', '159', '166', 'Brera', 'Giulia', 'Giulietta', 'GT', 'Junior', 'MiTo', 'Spider', 'Stelvio', 'Tonale'],
+                    'Aston Martin': ['DB9', 'DB11', 'DB12', 'DBS', 'DBX', 'Rapide', 'Vanquish', 'Vantage'],
+                    'Audi': ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A6 e-tron', 'A7', 'A8', 'e-tron', 'e-tron GT', 'Q2', 'Q3', 'Q4 e-tron', 'Q5', 'Q6 e-tron', 'Q7', 'Q8', 'Q8 e-tron', 'R8', 'RS3', 'RS4', 'RS5', 'RS6', 'RS Q3', 'RS Q8', 'S3', 'S4', 'S5', 'TT'],
+                    'BMW': ['Serie 1', 'Serie 2', 'Serie 3', 'Serie 4', 'Serie 5', 'Serie 6', 'Serie 7', 'Serie 8', 'X1', 'X2', 'X3', 'X4', 'X5', 'X6', 'X7', 'XM', 'Z3', 'Z4', 'i3', 'i4', 'i5', 'i7', 'i8', 'iX', 'iX1', 'iX2', 'iX3'],
+                    'BYD': ['Atto 2', 'Atto 3', 'Dolphin', 'Han', 'Seal', 'Seal U', 'Sealion 7', 'Tang'],
+                    'Chevrolet': ['Aveo', 'Captiva', 'Cruze', 'Kalos', 'Lacetti', 'Matiz', 'Nubira', 'Orlando', 'Spark', 'Trax'],
+                    'Chrysler': ['300C', 'Crossfire', 'PT Cruiser', 'Sebring', 'Voyager', 'Grand Voyager'],
+                    'Citroën': ['Berlingo', 'C1', 'C2', 'C3', 'C3 Aircross', 'C3 Picasso', 'C3 Pluriel', 'C4', 'C4 Aircross', 'C4 Cactus', 'C4 Picasso', 'C4 SpaceTourer', 'C4 X', 'C5', 'C5 Aircross', 'C5 X', 'C6', 'C8', 'C-Crosser', 'C-Elysée', 'C-Zero', 'DS3', 'DS4', 'DS5', 'ë-C3', 'ë-C4', 'Jumper', 'Jumpy', 'Nemo', 'Saxo', 'SpaceTourer', 'Xsara', 'Xsara Picasso'],
+                    'Cupra': ['Ateca', 'Born', 'Formentor', 'Leon', 'Tavascan', 'Terramar'],
+                    'Dacia': ['Bigster', 'Dokker', 'Duster', 'Jogger', 'Lodgy', 'Logan', 'Sandero', 'Sandero Stepway', 'Spring'],
+                    'Daewoo': ['Kalos', 'Lacetti', 'Lanos', 'Leganza', 'Matiz', 'Nubira', 'Tacuma'],
+                    'Dodge': ['Avenger', 'Caliber', 'Challenger', 'Charger', 'Durango', 'Journey', 'Nitro', 'RAM'],
+                    'DS': ['DS 3', 'DS 3 Crossback', 'DS 4', 'DS 5', 'DS 7', 'DS 7 Crossback', 'DS 9', 'Nº4', 'Nº8'],
+                    'Ferrari': ['296 GTB', '360', '430', '458', '488', '599', '812', 'California', 'F8', 'FF', 'Portofino', 'Purosangue', 'Roma', 'SF90'],
+                    'Fiat': ['500', '500C', '500e', '500L', '500X', '600', 'Barchetta', 'Brava', 'Bravo', 'Croma', 'Doblo', 'Ducato', 'Fiorino', 'Freemont', 'Grande Panda', 'Grande Punto', 'Idea', 'Linea', 'Multipla', 'Palio', 'Panda', 'Punto', 'Punto Evo', 'Qubo', 'Scudo', 'Sedici', 'Seicento', 'Stilo', 'Talento', 'Tipo', 'Ulysse', '124 Spider'],
+                    'Ford': ['B-Max', 'C-Max', 'Capri', 'Cougar', 'EcoSport', 'Edge', 'Explorer', 'Fiesta', 'Focus', 'Fusion', 'Galaxy', 'Grand C-Max', 'Ka', 'Ka+', 'Kuga', 'Maverick', 'Mondeo', 'Mustang', 'Mustang Mach-E', 'Puma', 'Ranger', 'S-Max', 'StreetKa', 'Tourneo Connect', 'Tourneo Courier', 'Tourneo Custom', 'Transit', 'Transit Connect', 'Transit Courier', 'Transit Custom'],
+                    'Honda': ['Accord', 'Civic', 'CR-V', 'CR-Z', 'e', 'e:Ny1', 'FR-V', 'HR-V', 'Insight', 'Jazz', 'Legend', 'S2000', 'ZR-V'],
+                    'Hyundai': ['Accent', 'Atos', 'Bayon', 'Coupe', 'Elantra', 'Getz', 'Grandeur', 'H-1', 'i10', 'i20', 'i30', 'i40', 'Inster', 'Ioniq', 'Ioniq 5', 'Ioniq 6', 'ix20', 'ix35', 'ix55', 'Kona', 'Lantra', 'Matrix', 'Santa Fe', 'Sonata', 'Staria', 'Terracan', 'Trajet', 'Tucson', 'Veloster'],
+                    'Infiniti': ['EX', 'FX', 'G', 'M', 'Q30', 'Q50', 'Q60', 'Q70', 'QX30', 'QX50', 'QX70'],
+                    'Isuzu': ['D-Max', 'Trooper'],
+                    'Jaguar': ['E-Pace', 'F-Pace', 'F-Type', 'I-Pace', 'S-Type', 'X-Type', 'XE', 'XF', 'XJ', 'XK'],
+                    'Jeep': ['Avenger', 'Cherokee', 'Commander', 'Compass', 'Gladiator', 'Grand Cherokee', 'Patriot', 'Renegade', 'Wrangler'],
+                    'Kia': ['Carens', 'Carnival', 'Ceed', 'Cerato', 'EV3', 'EV6', 'EV9', 'Magentis', 'Niro', 'Opirus', 'Optima', 'Picanto', 'ProCeed', 'Rio', 'Shuma', 'Sorento', 'Soul', 'Sportage', 'Stinger', 'Stonic', 'Venga', 'XCeed'],
+                    'Lancia': ['Delta', 'Lybra', 'Musa', 'Phedra', 'Thesis', 'Voyager', 'Ypsilon'],
+                    'Land Rover': ['Defender', 'Discovery', 'Discovery Sport', 'Freelander', 'Freelander 2', 'Range Rover', 'Range Rover Evoque', 'Range Rover Sport', 'Range Rover Velar'],
+                    'Lexus': ['CT', 'ES', 'GS', 'IS', 'LBX', 'LC', 'LS', 'NX', 'RC', 'RX', 'RZ', 'SC', 'UX'],
+                    'Maserati': ['Ghibli', 'GranCabrio', 'GranTurismo', 'Grecale', 'Levante', 'MC20', 'Quattroporte'],
+                    'Mazda': ['2', '3', '5', '6', '6e', '323', '626', 'BT-50', 'CX-3', 'CX-30', 'CX-5', 'CX-60', 'CX-7', 'CX-80', 'CX-9', 'MPV', 'MX-5', 'MX-30', 'Premacy', 'RX-8', 'Tribute'],
+                    'Mercedes-Benz': ['Citan', 'Clase A', 'Clase B', 'Clase C', 'Clase CL', 'Clase CLA', 'Clase CLC', 'Clase CLK', 'Clase CLS', 'Clase E', 'Clase G', 'Clase GL', 'Clase GLA', 'Clase GLB', 'Clase GLC', 'Clase GLE', 'Clase GLK', 'Clase GLS', 'Clase M / ML', 'Clase R', 'Clase S', 'Clase T', 'Clase V', 'Clase X', 'CLE', 'EQA', 'EQB', 'EQC', 'EQE', 'EQS', 'EQT', 'EQV', 'SL', 'SLC', 'SLK', 'Sprinter', 'Vaneo', 'Viano', 'Vito'],
+                    'MG': ['Cyberster', 'EHS', 'HS', 'Marvel R', 'MG3', 'MG4', 'MG5', 'ZS', 'ZS EV'],
+                    'MINI': ['Aceman', 'Cabrio', 'Clubman', 'Cooper', 'Countryman', 'Coupe', 'Paceman', 'Roadster', '3 Puertas', '5 Puertas'],
+                    'Mitsubishi': ['ASX', 'Carisma', 'Colt', 'Eclipse Cross', 'Grandis', 'i-MiEV', 'L200', 'Lancer', 'Montero', 'Montero Sport', 'Outlander', 'Pajero', 'Space Star', 'Space Wagon'],
+                    'Nissan': ['350Z', '370Z', 'Almera', 'Ariya', 'Cube', 'Evalia', 'Interstar', 'Juke', 'Leaf', 'Maxima', 'Micra', 'Murano', 'Navara', 'Note', 'NV200', 'NV300', 'NV400', 'Pathfinder', 'Patrol', 'Pixo', 'Primastar', 'Primera', 'Pulsar', 'Qashqai', 'Qashqai+2', 'Terrano', 'Tiida', 'Townstar', 'X-Trail'],
+                    'Omoda / Jaecoo': ['Omoda 5', 'Omoda 9', 'Jaecoo 7'],
+                    'Opel': ['Adam', 'Agila', 'Ampera', 'Antara', 'Astra', 'Cascada', 'Combo', 'Corsa', 'Crossland', 'Crossland X', 'Frontera', 'Grandland', 'Grandland X', 'Insignia', 'Karl', 'Meriva', 'Mokka', 'Mokka X', 'Movano', 'Omega', 'Signum', 'Tigra', 'Vectra', 'Vivaro', 'Zafira'],
+                    'Peugeot': ['106', '107', '108', '206', '206+', '207', '208', '306', '307', '308', '406', '407', '408', '508', '607', '806', '807', '1007', '2008', '3008', '4007', '4008', '5008', 'Bipper', 'Boxer', 'e-208', 'e-2008', 'e-308', 'Expert', 'iOn', 'Partner', 'RCZ', 'Rifter', 'Traveller'],
+                    'Polestar': ['Polestar 2', 'Polestar 3', 'Polestar 4'],
+                    'Porsche': ['718 Boxster', '718 Cayman', '911', 'Boxster', 'Cayenne', 'Cayman', 'Macan', 'Panamera', 'Taycan'],
+                    'Renault': ['Arkana', 'Austral', 'Avantime', 'Captur', 'Clio', 'Espace', 'Express', 'Fluence', 'Grand Espace', 'Grand Scenic', 'Kadjar', 'Kangoo', 'Koleos', 'Laguna', 'Latitude', 'Master', 'Megane', 'Megane E-Tech', 'Modus', 'R4', 'R5', 'Rafale', 'Scenic', 'Scenic E-Tech', 'Symbioz', 'Talisman', 'Trafic', 'Twingo', 'Vel Satis', 'Wind', 'Zoe'],
+                    'Rover': ['25', '45', '75', 'Streetwise'],
+                    'Saab': ['9-3', '9-5', '9-7X'],
+                    'SEAT': ['Alhambra', 'Altea', 'Altea XL', 'Arona', 'Arosa', 'Ateca', 'Cordoba', 'Exeo', 'Ibiza', 'Leon', 'Mii', 'Tarraco', 'Toledo'],
+                    'Skoda': ['Citigo', 'Elroq', 'Enyaq', 'Fabia', 'Kamiq', 'Karoq', 'Kodiaq', 'Octavia', 'Rapid', 'Roomster', 'Scala', 'Spaceback', 'Superb', 'Yeti'],
+                    'Smart': ['#1', '#3', 'ForFour', 'ForTwo', 'Roadster'],
+                    'SsangYong / KGM': ['Actyon', 'Korando', 'Kyron', 'Rexton', 'Rodius', 'Tivoli', 'Torres', 'XLV'],
+                    'Subaru': ['BRZ', 'Crosstrek', 'Forester', 'Impreza', 'Justy', 'Legacy', 'Levorg', 'Outback', 'Solterra', 'Trezia', 'Tribeca', 'WRX STI', 'XV'],
+                    'Suzuki': ['Across', 'Alto', 'Baleno', 'Celerio', 'Grand Vitara', 'Ignis', 'Jimny', 'Kizashi', 'Liana', 'S-Cross', 'Splash', 'Swace', 'Swift', 'SX4', 'Vitara', 'Wagon R+'],
+                    'Tesla': ['Cybertruck', 'Model 3', 'Model S', 'Model X', 'Model Y'],
+                    'Toyota': ['Auris', 'Avensis', 'Aygo', 'Aygo X', 'bZ4X', 'Camry', 'Carina', 'Celica', 'C-HR', 'Corolla', 'Corolla Cross', 'Corolla Verso', 'GR86', 'GR Yaris', 'GT86', 'Hiace', 'Highlander', 'Hilux', 'iQ', 'Land Cruiser', 'MR2', 'Prius', 'Proace', 'Proace City', 'Proace Max', 'RAV4', 'Supra', 'Urban Cruiser', 'Verso', 'Yaris', 'Yaris Cross'],
+                    'Volkswagen': ['Amarok', 'Arteon', 'Beetle', 'Bora', 'Caddy', 'California', 'Caravelle', 'CC', 'Crafter', 'Eos', 'Fox', 'Golf', 'Golf Plus', 'Golf Sportsvan', 'ID.3', 'ID.4', 'ID.5', 'ID.7', 'ID.Buzz', 'Jetta', 'Lupo', 'Multivan', 'New Beetle', 'Passat', 'Phaeton', 'Polo', 'Scirocco', 'Sharan', 'T-Cross', 'T-Roc', 'Taigo', 'Tayron', 'Tiguan', 'Touareg', 'Touran', 'Transporter', 'Up!'],
+                    'Volvo': ['C30', 'C40', 'C70', 'EC40', 'EX30', 'EX40', 'EX90', 'S40', 'S60', 'S80', 'S90', 'V40', 'V50', 'V60', 'V70', 'V90', 'XC40', 'XC60', 'XC70', 'XC90']
+                },
+                Moto: {
+                    'Aprilia': ['Atlantic', 'Caponord', 'Dorsoduro', 'Mana', 'Pegaso', 'RS 125', 'RS 457', 'RS 660', 'RSV 1000', 'RSV4', 'Scarabeo', 'Shiver', 'Sportcity', 'SR 50', 'SR 125', 'SR GT 125', 'SR GT 200', 'SR Max', 'SX 125', 'Tuareg 660', 'Tuono 125', 'Tuono 457', 'Tuono 660', 'Tuono 1000', 'Tuono V4'],
+                    'Benelli': ['125S', '502C', '752S', 'BN 125', 'Leoncino 125', 'Leoncino 250', 'Leoncino 500', 'Leoncino 800', 'TNT', 'Tornado 500', 'TRK 251', 'TRK 502', 'TRK 502 X', 'TRK 702', 'TRK 702 X'],
+                    'Beta': ['Alp', 'RR 125', 'RR 200', 'RR 250', 'RR 300', 'RR 350', 'RR 390', 'RR 430', 'RR 450', 'RR 480', 'Xtrainer'],
+                    'BMW Motorrad': ['C 400 GT', 'C 400 X', 'C 600 Sport', 'C 650 GT', 'C 650 Sport', 'CE 02', 'CE 04', 'F 650 GS', 'F 700 GS', 'F 750 GS', 'F 800 GS', 'F 800 GT', 'F 800 R', 'F 800 S', 'F 800 ST', 'F 850 GS', 'F 900 GS', 'F 900 GS Adventure', 'F 900 R', 'F 900 XR', 'G 310 GS', 'G 310 R', 'K 1200', 'K 1300', 'K 1600', 'M 1000 R', 'M 1000 RR', 'M 1000 XR', 'R 12', 'R 12 nineT', 'R 18', 'R 850', 'R 1150', 'R 1200 GS', 'R 1200 R', 'R 1200 RT', 'R 1250 GS', 'R 1250 R', 'R 1250 RS', 'R 1250 RT', 'R 1300 GS', 'R 1300 GS Adventure', 'R nineT', 'S 1000 R', 'S 1000 RR', 'S 1000 XR'],
+                    'Brixton': ['Cromwell 125', 'Cromwell 250', 'Cromwell 1200', 'Crossfire 125', 'Crossfire 500', 'Felsberg 125', 'Sunray 125'],
+                    'CFMoto': ['125NK', '300NK', '300SR', '450CL-C', '450MT', '450NK', '450SR', '650GT', '650MT', '650NK', '675SR-R', '700CL-X', '700MT', '800MT', '800NK'],
+                    'Derbi': ['Boulevard', 'GP1', 'Mulhacén', 'Rambla', 'Senda', 'Terra'],
+                    'Ducati': ['749', '848', '999', '1098', '1198', 'DesertX', 'Diavel', 'Diavel V4', 'Hypermotard 698 Mono', 'Hypermotard 950', 'Hyperstrada', 'Monster', 'Multistrada', 'Multistrada V4', 'Panigale', 'Panigale V2', 'Panigale V4', 'Scrambler', 'ST3', 'ST4', 'Streetfighter', 'SuperSport', 'XDiavel'],
+                    'Fantic': ['Caballero 125', 'Caballero 500', 'Caballero 700', 'Imola 125', 'Stealth 125', 'XEF', 'XMF 125'],
+                    'GasGas': ['EC 250', 'EC 300', 'ES 700', 'SM 700'],
+                    'Gilera': ['Fuoco', 'GP 800', 'Nexus', 'Runner'],
+                    'Harley-Davidson': ['Breakout', 'Dyna', 'Fat Bob', 'Fat Boy', 'Heritage', 'Iron 883', 'Low Rider', 'Nightster', 'Pan America', 'Road Glide', 'Road King', 'Softail', 'Sportster', 'Sportster S', 'Street 750', 'Street Bob', 'Street Glide', 'V-Rod'],
+                    'Honda': ['ADV 350', 'Africa Twin', 'CB 125F', 'CB 125R', 'CB 250', 'CB 300R', 'CB 500F', 'CB 500 Hornet', 'CB 500X', 'CB 600F Hornet', 'CB 650R', 'CB 750 Hornet', 'CB 1000 Hornet', 'CB 1000R', 'CBF 125', 'CBF 250', 'CBF 500', 'CBF 600', 'CBF 1000', 'CBR 125R', 'CBR 500R', 'CBR 600F', 'CBR 600RR', 'CBR 650R', 'CBR 900RR', 'CBR 1000RR-R', 'CL500', 'CRF 300L', 'CRF 300 Rally', 'Deauville', 'Forza 125', 'Forza 300', 'Forza 350', 'Forza 750', 'Gold Wing', 'Integra', 'Monkey', 'MSX125 Grom', 'NC700', 'NC750X', 'NT1100', 'NX500', 'Pan European', 'PCX 125', 'Rebel 500', 'Rebel 1100', 'SH 125i', 'SH 300i', 'SH 350i', 'Shadow', 'Silver Wing', 'Transalp 750', 'Varadero', 'VFR 800', 'VFR 1200', 'Vision 110', 'X-ADV'],
+                    'Husqvarna': ['701 Enduro', '701 Supermoto', 'FE', 'Norden 901', 'Svartpilen 125', 'Svartpilen 401', 'Svartpilen 801', 'TE', 'Vitpilen 401', 'Vitpilen 801'],
+                    'Hyosung': ['Aquila 125', 'Aquila 250', 'Aquila 650', 'Comet 125', 'GT 125', 'GT 250', 'GT 650'],
+                    'Indian': ['Chief', 'Chieftain', 'FTR', 'Pursuit', 'Scout', 'Scout Bobber', 'Springfield'],
+                    'Italjet': ['Dragster 125', 'Dragster 200', 'Dragster 300'],
+                    'Kawasaki': ['Eliminator 500', 'ER-5', 'ER-6f', 'ER-6n', 'GTR 1400', 'J125', 'J300', 'KLE 500', 'Ninja 125', 'Ninja 250', 'Ninja 300', 'Ninja 400', 'Ninja 500', 'Ninja 650', 'Ninja 1000SX', 'Ninja 1100SX', 'Ninja ZX-4R', 'Ninja ZX-6R', 'Ninja ZX-10R', 'Versys 650', 'Versys 1000', 'Versys 1100', 'Versys-X 300', 'Vulcan S', 'W800', 'Z125', 'Z300', 'Z400', 'Z500', 'Z650', 'Z650RS', 'Z750', 'Z800', 'Z900', 'Z900RS', 'Z1000', 'Z H2', 'ZZR 1400'],
+                    'Keeway': ['K-Light 125', 'RKF 125', 'RKR', 'Superlight 125', 'Vieste 125', 'Vieste 300', 'X-Blade'],
+                    'KTM': ['125 Duke', '200 Duke', '390 Adventure', '390 Duke', '390 Enduro R', '390 SMC R', '690 Duke', '690 Enduro R', '690 SMC R', '790 Adventure', '790 Duke', '890 Adventure', '890 Duke', '890 SMT', '990 Adventure', '990 Duke', '990 Supermoto', '1090 Adventure', '1190 Adventure', '1290 Super Adventure', '1290 Super Duke', '1390 Super Duke', 'EXC'],
+                    'Kymco': ['Agility', 'Agility City 125', 'Agility S 125', 'AK 550', 'Dink', 'Dink-R 125', 'Downtown 125', 'Downtown 350', 'Dtx 125', 'Dtx 350', 'Grand Dink', 'K-XCT', 'Like 125', 'Movie', 'People S', 'Super Dink', 'Xciting', 'Xciting S 400', 'Xciting VS 400', 'X-Town'],
+                    'Macbor': ['Eight Mile 125', 'Eight Mile 500', 'Montana XR1', 'Montana XR5', 'Rockster 125', 'Rockster 410'],
+                    'Malaguti': ['Drakon 125', 'Dune 125', 'Madison 125', 'Mission 125', 'RST 125'],
+                    'Mitt': ['125 MB', '125 PK', '125 TK', '330 GTS', '530 TT Adventure', '808 Big Foot'],
+                    'Moto Guzzi': ['Breva', 'California', 'Griso', 'Norge', 'Stelvio', 'V7', 'V9', 'V85 TT', 'V100 Mandello'],
+                    'Moto Morini': ['Calibro', 'Corsaro', 'Seiemmezzo', 'X-Cape 650', 'X-Cape 1200'],
+                    'MV Agusta': ['Brutale', 'Dragster', 'Enduro Veloce', 'F3', 'F4', 'Turismo Veloce'],
+                    'Peugeot Motocycles': ['Belville', 'Django', 'Geopolis', 'Metropolis', 'Pulsion', 'Satelis', 'Speedfight', 'Tweet', 'XP400'],
+                    'Piaggio': ['Beverly 300', 'Beverly 400', 'Carnaby', 'Fly', 'Liberty 125', 'Medley 125', 'MP3', 'Typhoon', 'X7', 'X8', 'X9', 'X10', 'Xevo', 'Zip'],
+                    'QJMotor': ['ATR 125', 'ATX 125', 'Fort 4.0', 'LTR 125', 'MTX 125', 'Rino 900', 'SQ 16', 'SRK 125 R', 'SRK 125 S', 'SRK 400', 'SRK 550', 'SRK 700', 'SRK 800', 'SRK 800 RR', 'SRK 921 RR', 'SRK 1051 RR', 'SRT 300 DX', 'SRT 450 RX', 'SRT 550', 'SRT 550 SX', 'SRT 600 SX', 'SRT 700', 'SRT 700 X', 'SRT 800', 'SRT 800 X', 'SRT 800 SX', 'SRT 900 SX', 'SRV 125', 'SRV 300', 'SRV 550', 'SRV 600 V'],
+                    'Rieju': ['Aventura 125', 'Aventura 500', 'Century 125', 'Marathon 125', 'MRT', 'RS3', 'Tango 125'],
+                    'Royal Enfield': ['Bear 650', 'Bullet 350', 'Classic 350', 'Classic 500', 'Continental GT 650', 'Guerrilla 450', 'Himalayan 411', 'Himalayan 450', 'HNTR 350', 'Interceptor 650', 'Meteor 350', 'Shotgun 650', 'Super Meteor 650'],
+                    'Sherco': ['125 SE', '250 SE', '300 SE', '300 SEF', '450 SEF'],
+                    'Suzuki': ['Address 125', 'Avenis 125', 'Bandit 600', 'Bandit 650', 'Bandit 1250', 'Burgman 125', 'Burgman 200', 'Burgman 400', 'Burgman 650', 'DR-Z4S', 'GSR 600', 'GSR 750', 'GSX-8R', 'GSX-8S', 'GSX-R 125', 'GSX-R 600', 'GSX-R 750', 'GSX-R 1000', 'GSX-S 125', 'GSX-S 750', 'GSX-S 1000', 'GSX-S 1000GT', 'GSX-S 1000GX', 'Gladius', 'Hayabusa', 'Inazuma', 'Intruder', 'Katana', 'Sixteen', 'SV 650', 'V-Strom 250', 'V-Strom 650', 'V-Strom 800', 'V-Strom 800DE', 'V-Strom 1000', 'V-Strom 1050', 'VanVan'],
+                    'SWM': ['Outlaw 125', 'RS 125 R', 'Six Days', 'SM 125 R', 'Varez 125'],
+                    'SYM': ['ADXS', 'ADX 125', 'ADX 300', 'Citycom', 'Cruisym Alpha', 'Fiddle', 'HD 300', 'Jet 14', 'Jet X', 'Joymax Z+', 'Joyride 300', 'Maxsym 400', 'Maxsym TL 508', 'Mio', 'NH T 125', 'NH X 125', 'Symphony 125', 'VS'],
+                    'Triumph': ['Bonneville', 'Daytona 660', 'Daytona 675', 'Rocket 3', 'Scrambler 400 X', 'Scrambler 900', 'Scrambler 1200', 'Speed 400', 'Speed Triple', 'Speed Twin', 'Sprint ST', 'Street Triple', 'Street Twin', 'Thruxton', 'Tiger 660', 'Tiger 800', 'Tiger 850', 'Tiger 900', 'Tiger 1050', 'Tiger 1200', 'Trident 660', 'Trophy'],
+                    'UM': ['Chill 125', 'DSR Adventure', 'Renegade Commando', 'Renegade Sport'],
+                    'Vespa': ['Elettrica', 'ET4', 'GTS 125', 'GTS 300', 'GTV 300', 'LX 125', 'Primavera 125', 'PX', 'Sprint 125'],
+                    'Voge': ['125R', '300DS', '300 Rally', '500DS', '525DSX', '525R', '625DSX', '650DSX', '900DSX', 'SR1', 'SR16', 'SR4 Max'],
+                    'Wottan': ['GP1', 'GP2', 'Rebbe 125', 'Storm-R', 'Storm-S 300', 'Storm-V 125'],
+                    'Yamaha': ['Aerox', 'D\'elight', 'Diversion', 'Fazer', 'FJ', 'FJR 1300', 'FZ1', 'FZ6', 'FZ8', 'Majesty', 'MT-03', 'MT-07', 'MT-09', 'MT-10', 'MT-125', 'NMAX 125', 'R1', 'R3', 'R6', 'R7', 'R9', 'R125', 'RayZR 125', 'SR', 'Super Ténéré', 'TDM 900', 'Ténéré 700', 'TMAX 500', 'TMAX 530', 'TMAX 560', 'Tracer 7', 'Tracer 700', 'Tracer 9', 'Tracer 900', 'Tricity 125', 'Tricity 300', 'XJ6', 'XMAX 125', 'XMAX 250', 'XMAX 300', 'XMAX 400', 'XSR 125', 'XSR 700', 'XSR 900', 'XT 660', 'YBR 125'],
+                    'Zontes': ['125-G1', '125-U', '350D', '350E', '350T', '368G', '703F', 'E350', 'M125', 'M310']
+                }
+            };
+
+            // --- TABLA DE BATERÍAS COCHE (ORDENADA POR MARCA Y MODELO) ---
+            const BATTERY_DATA = {
+                'BANNER': [
+                    { model: 'P4523 (B24)', price: 125 },
+                    { model: 'P4524 (B24X)', price: 125 }
+                ],
+                'BS Battery / Fulbat': [
+                    { model: 'YTX14 (AUX14)', price: 105 }
+                ],
+                'DUR // BANNER': [
+                    { model: 'DE AUX 18 (AUX18L)', price: 175 }
+                ],
+                'DURACELL': [
+                    { model: 'DA45 (B24)', price: 125 },
+                    { model: 'DA45L (B24X)', price: 125 }
+                ],
+                'DURACELL / YUASA': [
+                    { model: 'DE 55 EFB ASIA / YBX5053 (B24)', price: 165 }
+                ],
+                'EXIDE': [
+                    { model: 'EB440 (L0)', price: 125 },
+                    { model: 'EB442 (LB1)', price: 125 },
+                    { model: 'EB456 (B24)', price: 115 },
+                    { model: 'EB457 (B24X)', price: 115 },
+                    { model: 'EB500 (L1)', price: 135 },
+                    { model: 'EB501 (L1X)', price: 125 },
+                    { model: 'EB558', price: 145 },
+                    { model: 'EB602 (LB2)', price: 120 },
+                    { model: 'EB604 (D23)', price: 135 },
+                    { model: 'EB605 (D23X)', price: 135 },
+                    { model: 'EB620 (L2)', price: 120 },
+                    { model: 'EB621 (L2X)', price: 115 },
+                    { model: 'EB704 (D26)', price: 135 },
+                    { model: 'EB705 (D26X)', price: 135 },
+                    { model: 'EB712 (LB3)', price: 135 },
+                    { model: 'EB740 (L3)', price: 135 },
+                    { model: 'EB741 (L3X)', price: 125 },
+                    { model: 'EB758', price: 145 },
+                    { model: 'EB802 (LB4)', price: 145 },
+                    { model: 'EB950 (L5)', price: 160 },
+                    { model: 'EB954 (D31)', price: 150 },
+                    { model: 'EB955 (D31X)', price: 150 },
+                    { model: 'EB1100 (L6)', price: 199 },
+                    { model: 'EK143 (AUX TWIZI)', price: 115 },
+                    { model: 'EK151 (AUX-LR-J)', price: 105 },
+                    { model: 'EK620 (AGM-L2)', price: 179 },
+                    { model: 'EK720 (AGM-L3)', price: 199 },
+                    { model: 'EK800 (AGM-L4)', price: 215 },
+                    { model: 'EK950 (AGM-L5)', price: 235 },
+                    { model: 'EK1050 (AGM-L6)', price: 255 },
+                    { model: 'EL550 (EFB-L1)', price: 150 },
+                    { model: 'EL600 (EFB-L2)', price: 160 },
+                    { model: 'EL604 (EFB-D23)', price: 149 },
+                    { model: 'EL605 (EFB-D23X)', price: 149 },
+                    { model: 'EL652 (EFB-LB3 Ford)', price: 165 },
+                    { model: 'EL700 (EFB-L3)', price: 180 },
+                    { model: 'EL752 (EFB-LB4 Ford)', price: 175 },
+                    { model: 'EL754 (EFB-D26)', price: 159 },
+                    { model: 'EL800 (EFB-L4)', price: 190 },
+                    { model: 'EL954 (EFB-D31)', price: 169 },
+                    { model: 'EL955 (EFB-D31X)', price: 169 },
+                    { model: 'EL1000 (EFB-L5)', price: 210 }
+                ],
+                'MERCEDES': [
+                    { model: 'MB-AU1.2 (AUXMB-1.2)', price: 135 },
+                    { model: 'MB-AU14 (AUXMB-14)', price: 165 },
+                    { model: 'MB-AU35 (AUXMB-35)', price: 185 }
+                ],
+                'ND': [
+                    { model: 'VTEFBJ453901 (B24X)', price: 155 }
+                ],
+                'OPTIMA': [
+                    { model: 'RTC4.2', price: 245 },
+                    { model: 'RTR4.2', price: 245 },
+                    { model: 'RTRF.2', price: 245 },
+                    { model: 'RTS4.2', price: 245 },
+                    { model: 'YTR 2.7J (B24)', price: 205 },
+                    { model: 'YTR2.7', price: 225 },
+                    { model: 'YTS 2.7J (B24X)', price: 205 },
+                    { model: 'YTS5.5', price: 315 }
+                ],
+                'Q-BATTERY': [
+                    { model: 'Q-AU1.2 (AUXMB-1.2)', price: 85 }
+                ],
+                'VARTA': [
+                    { model: 'A4 (AGM-L6)', price: 285 },
+                    { model: 'A5 (AGM-L5)', price: 265 },
+                    { model: 'A6 (AGM-L4)', price: 240 },
+                    { model: 'A7 (AGM-L3)', price: 219 },
+                    { model: 'A8 (AGM-L2)', price: 199 },
+                    { model: 'A9 (AGM-L1)', price: 190 },
+                    { model: 'A10 (AGM-L0)', price: 165 },
+                    { model: 'A11 (AGM-B34R)', price: 185 },
+                    { model: 'A12 (AGM-B20R)', price: 185 },
+                    { model: 'A13-A14 (B19)', price: 115 },
+                    { model: 'A15 (B19X)', price: 115 },
+                    { model: 'B18 (LB1)', price: 125 },
+                    { model: 'B36 (L0)', price: 125 },
+                    { model: 'C22 (L1)', price: 135 },
+                    { model: 'D24 (L2)', price: 135 },
+                    { model: 'D43 (L2X)', price: 135 },
+                    { model: 'D47 (D23)', price: 135 },
+                    { model: 'D48 (D23X)', price: 135 },
+                    { model: 'D54 (EFB-LB3 Ford)', price: 185 },
+                    { model: 'D59 (LB2)', price: 135 },
+                    { model: 'E11 (L3)', price: 155 },
+                    { model: 'E12 (L3X)', price: 155 },
+                    { model: 'E23 (D26)', price: 155 },
+                    { model: 'E24 (D26X)', price: 155 },
+                    { model: 'E43 (LB3)', price: 155 },
+                    { model: 'E46 (EFB-LB4 Ford)', price: 195 },
+                    { model: 'F17 (LB4)', price: 165 },
+                    { model: 'F18 (L4)', price: 165 },
+                    { model: 'G3 (L5)', price: 180 },
+                    { model: 'G7 (D31)', price: 180 },
+                    { model: 'G8 (D31X)', price: 180 },
+                    { model: 'H3 (L5)', price: 180 },
+                    { model: 'I1 (L6)', price: 225 },
+                    { model: 'MD-80 (AGM-L4)', price: 255 },
+                    { model: 'MD-92 (AGM-L5)', price: 265 },
+                    { model: 'N50 (EFB-L1)', price: 165 },
+                    { model: 'N60 (EFB-L2)', price: 175 },
+                    { model: 'N65 (EFB-D23)', price: 175 },
+                    { model: 'N70 (EFB-L3)', price: 195 },
+                    { model: 'N72 (EFB-D26)', price: 180 },
+                    { model: 'N80 (EFB-L4)', price: 205 },
+                    { model: 'N85 (EFB-D31)', price: 199 },
+                    { model: 'N95 (EFB-L5)', price: 225 }
+                ],
+                'YUASA': [
+                    { model: 'DE 38 EFB ASIA / YBX7054 (B20)', price: 135 },
+                    { model: 'YBX7055 (B19X)', price: 165 }
+                ]
+            };
+
+            // --- TABLA DE BATERÍAS MOTO (ORDENADA POR MARCA Y MODELO) ---
+            const MOTO_BATTERY_DATA = {
+                'BANNER': [
+                    { model: 'BETX 14 (GYZ16H)', price: 165 },
+                    { model: 'BETX 14L (GYZ16HL)', price: 165 },
+                    { model: 'BETX 16 (YB16-B)', price: 195 },
+                    { model: 'BETX 16L (YB16L-B)', price: 195 },
+                    { model: 'BETX 20L (GYZ20HL)', price: 195 },
+                    { model: 'BETX 30L (GYX32HL)', price: 215 }
+                ],
+                'BS SLA': [
+                    { model: 'BTX20CH SLA (YTX20CH)', price: 130 }
+                ],
+                'BS SLA MAX': [
+                    { model: 'BS-51913 SLA Max (YT19BL)', price: 155 },
+                    { model: 'BTX14H SLA Max (YTX14/GYZ16H)', price: 135 }
+                ],
+                'EXIDE': [
+                    { model: 'GEL12-19 (YT19BL-GEL)', price: 135 }
+                ],
+                'FULBAT': [
+                    { model: '12N5.5-3B GEL (12N5.5-3B)', price: 89 },
+                    { model: '12N5.5-4A GEL (12N5.5-4A)', price: 89 },
+                    { model: 'FB3L-A/B GEL (YB3L-A/B)', price: 89 },
+                    { model: 'FB4L-B GEL (YB4L-B)', price: 89 },
+                    { model: 'FB5L-B GEL (YB5L-B)', price: 89 },
+                    { model: 'FB7-A GEL (YB7-A)', price: 95 },
+                    { model: 'FB7C-A GEL (YB7C-A)', price: 95 },
+                    { model: 'FB7L-B/B2 GEL (YB7L-B/B2)', price: 95 },
+                    { model: 'FB9-B GEL (YB9-B)', price: 95 },
+                    { model: 'FB10L-A2/B2 GEL (YB10L-A2/B2)', price: 105 },
+                    { model: 'FB12A-A/B GEL (YB12A-A/B)', price: 105 },
+                    { model: 'FB12AL-A2 GEL (YB12AL-A2)', price: 105 },
+                    { model: 'FB14A-A2 GEL (YB14A-A2)', price: 110 },
+                    { model: 'FB16AL-A2 GEL (YB16AL-A2)', price: 130 },
+                    { model: 'FB16CL-B GEL (YB16CL-B)', price: 130 },
+                    { model: 'FB30CL-B (YB30CL-B)', price: 135 },
+                    { model: 'FHD14HL-BS GEL (GYZ16HL)', price: 125 },
+                    { model: 'FHD20HL-BS GEL (GYZ20HL)', price: 145 },
+                    { model: 'FHD30HL-BS GEL (FB30L-B)', price: 175 },
+                    { model: 'FHD30HL-BS GEL (GYX32HL)', price: 175 },
+                    { model: 'FIX30L-BS GEL (YIX30L-BS)', price: 165 },
+                    { model: 'FT4B-BS GEL (YT4B)', price: 89 },
+                    { model: 'FT7B-4 GEL (YT7B)', price: 95 },
+                    { model: 'FT9B-4 GEL (YT9B)', price: 95 },
+                    { model: 'FT12-10Z GEL (YT12-10Z)', price: 125 },
+                    { model: 'FT12A-BS GEL (YT12A)', price: 105 },
+                    { model: 'FT12B-4 GEL (YT12B)', price: 105 },
+                    { model: 'FT14B-4 GEL (YT14B)', price: 110 },
+                    { model: 'FTR4A-BS GEL (YTR4A)', price: 89 },
+                    { model: 'FTX4L-BS/FTZ5S GEL (YTX4L)', price: 89 },
+                    { model: 'FTX4L-BS/FTZ5S GEL (YTZ4V)', price: 89 },
+                    { model: 'FTX4L-BS/FTZ5S GEL (YTZ5S)', price: 89 },
+                    { model: 'FTX5L-BS/FTZ6S GEL (YTX5L)', price: 89 },
+                    { model: 'FTX5L-BS/FTZ6S GEL (YTZ6V)', price: 89 },
+                    { model: 'FTX7A-BS GEL (YTX7A)', price: 95 },
+                    { model: 'FTX7L-BS GEL (YTX7L)', price: 95 },
+                    { model: 'FTX9-BS GEL (YTX9)', price: 95 },
+                    { model: 'FTX12-BS GEL (YTX12)', price: 105 },
+                    { model: 'FTX14-BS GEL (YTX14)', price: 110 },
+                    { model: 'FTX14AH-BS/FB14-A2/B2 GEL (YB14-A2/B2)', price: 110 },
+                    { model: 'FTX14AHL-BS/FB14L-A2/B2 GEL (YB14L-A2/B2)', price: 110 },
+                    { model: 'FTX14L-BS GEL (YTX14L)', price: 110 },
+                    { model: 'FTX16 GEL (YTX16)', price: 120 },
+                    { model: 'FTX20-BS GEL (YTX20)', price: 120 },
+                    { model: 'FTX20A-BS GEL (YTX20A)', price: 120 },
+                    { model: 'FTX20HL-BS GEL (YTX20L)', price: 120 },
+                    { model: 'FTX24HL-BS/F50-N18L-A/A2/A3 GEL (YTX24HL-BS)', price: 129 },
+                    { model: 'FTZ7S GEL (YTZ7S)', price: 95 },
+                    { model: 'FTZ8V GEL (YTZ8V)', price: 105 },
+                    { model: 'FTZ10S GEL (YTZ10S)', price: 105 },
+                    { model: 'FTZ12S GEL (YTZ12S)', price: 110 },
+                    { model: 'FTZ14S GEL (YTZ14S)', price: 110 },
+                    { model: 'INH12-20 GEL (YT19BL)', price: 129 }
+                ],
+                'MOTOBATT': [
+                    { model: 'MB51814 (YT19BL)', price: 175 },
+                    { model: 'MBYZ16H (YTX14/GYZ16H)', price: 165 }
+                ],
+                'ODYSSEY': [
+                    { model: 'ODS-AGM14 (YTX14/GYZ16H)', price: 250 },
+                    { model: 'ODS-AGM16L (YT19BL)', price: 235 },
+                    { model: 'ODS-AGM20L (GYZ20HL)', price: 295 },
+                    { model: 'ODS-AGM30L (GYX32HL)', price: 315 }
+                ],
+                'YUASA MOTO': [
+                    { model: 'YHD-12', price: 165 },
+                    { model: 'YTX14H (FA)', price: 175 }
+                ]
+            };
+
+            // --- ESTADO DEL FORMULARIO ---
+            const emptyState = () => ({
+                tipo: 'Coche',
+                marca: '',
+                marcaManual: '',
+                modelo: '',
+                modeloManual: '',
+                matricula: '',
+                km: '',
+                batActualModelo: '',
+                batActualEstado: '',
+                alternador: '',
+                consumo: '',
+                fallos: '',
+                danos: '',
+                danosDetalle: '',
+                startstop: '',
+                codificacion: '',
+                elevalunas: '',
+                espejos: '',
+                porton: '',
+                radio: '',
+                radioDetalle: '',
+                batMarca: '',
+                batModelo: '',
+                batNuevaManual: '',
+                importe: '',
+                pago: ''
+            });
+
+            let state = emptyState();
+            let confirmCallback = null;
+
+            // --- UTILIDADES UI ---
+            let toastTimer;
+            function showToast(msg, type = 'success') {
+                const toast = document.getElementById('toast');
+                const box = document.getElementById('toast-box');
+                box.textContent = msg;
+                box.className = 'font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-xl whitespace-nowrap ';
+                box.className += type === 'warn' ? 'bg-amber-400 text-black' : 'bg-brandEmerald text-black';
+                toast.classList.remove('opacity-0');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => toast.classList.add('opacity-0'), 2400);
+            }
+
+            function openConfirm(title, msg, onConfirm) {
+                document.getElementById('confirm-title').textContent = title;
+                document.getElementById('confirm-msg').textContent = msg;
+                confirmCallback = onConfirm;
+                const modal = document.getElementById('confirm-modal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+
+            function closeConfirm() {
+                const modal = document.getElementById('confirm-modal');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                confirmCallback = null;
+            }
+
+            function switchTab(tab) {
+                const isForm = tab === 'form';
+                document.getElementById('view-form').classList.toggle('hidden', !isForm);
+                document.getElementById('view-history').classList.toggle('hidden', isForm);
+                const tabForm = document.getElementById('tab-form');
+                const tabHist = document.getElementById('tab-history');
+                if (isForm) {
+                    tabForm.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-brandEmerald text-black transition';
+                    tabHist.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-brandDark transition flex items-center gap-1';
+                } else {
+                    tabForm.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-brandDark transition';
+                    tabHist.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-brandEmerald text-black transition flex items-center gap-1';
+                    renderHistory();
+                }
+            }
+
+            // --- POBLADO DE DESPLEGABLES ---
+            function populateVehicleBrands() {
+                const sel = document.getElementById('f-marca');
+                const data = VEHICLE_DATA[state.tipo] || {};
+                const brands = Object.keys(data).sort();
+                sel.innerHTML = '<option value="">Selecciona marca...</option>' +
+                    brands.map(b => `<option value="${b}">${b}</option>`).join('') +
+                    '<option value="__OTRA__">Otra (escribir manual)</option>';
+                sel.value = state.marca || '';
+                document.getElementById('f-marca-manual').classList.toggle('hidden', state.marca !== '__OTRA__');
+                populateVehicleModels();
+            }
+
+            function populateVehicleModels() {
+                const sel = document.getElementById('f-modelo');
+                const data = VEHICLE_DATA[state.tipo] || {};
+                if (!state.marca || state.marca === '__OTRA__') {
+                    sel.innerHTML = '<option value="">Elige modelo manual...</option>';
+                    sel.disabled = true;
+                    document.getElementById('f-modelo-manual').classList.toggle('hidden', state.marca !== '__OTRA__');
+                    return;
+                }
+                const models = data[state.marca] || [];
+                sel.disabled = false;
+                sel.innerHTML = '<option value="">Selecciona modelo...</option>' +
+                    models.map(m => `<option value="${m}">${m}</option>`).join('') +
+                    '<option value="__OTRO__">Otro (escribir manual)</option>';
+                sel.value = state.modelo || '';
+                document.getElementById('f-modelo-manual').classList.toggle('hidden', state.modelo !== '__OTRO__');
+            }
+
+            function populateBatteryBrands() {
+                const sel = document.getElementById('f-bat-marca');
+                const isMoto = state.tipo === 'Moto';
+                document.getElementById('lbl-bat-tipo').textContent = isMoto ? 'Catálogo Moto' : 'Catálogo Coche';
+                const catalog = isMoto ? MOTO_BATTERY_DATA : BATTERY_DATA;
+                const brands = Object.keys(catalog).sort();
+                sel.innerHTML = '<option value="">Selecciona marca...</option>' +
+                    brands.map(b => `<option value="${b}">${b}</option>`).join('') +
+                    '<option value="__OTRA__">Otra (escribir manual)</option>';
+                sel.value = state.batMarca || '';
+                document.getElementById('f-bat-nueva-manual').classList.toggle('hidden', state.batMarca !== '__OTRA__');
+                populateBatteryModels();
+            }
+
+            function populateBatteryModels() {
+                const sel = document.getElementById('f-bat-modelo');
+                const catalog = state.tipo === 'Moto' ? MOTO_BATTERY_DATA : BATTERY_DATA;
+                if (!state.batMarca || state.batMarca === '__OTRA__') {
+                    sel.innerHTML = '<option value="">Primero elige marca</option>';
+                    sel.disabled = true;
+                    return;
+                }
+                const items = catalog[state.batMarca] || [];
+                sel.disabled = false;
+                sel.innerHTML = '<option value="">Selecciona modelo...</option>' +
+                    items.map(item => `<option value="${item.model}" data-price="${item.price}">${item.model} — ${item.price}€</option>`).join('');
+                sel.value = state.batModelo || '';
+            }
+
+            // --- FORMATEO DEL TEXTO PARA INVESTELMOBILE ---
+            function getVehiculoText() {
+                const marca = state.marca === '__OTRA__' ? state.marcaManual : state.marca;
+                const modelo = (state.marca === '__OTRA__' || state.modelo === '__OTRO__') ? state.modeloManual : state.modelo;
+                const parts = [state.tipo, marca, modelo].filter(Boolean);
+                return parts.length > 1 ? `${state.tipo} - ${[marca, modelo].filter(Boolean).join(' ')}` : state.tipo;
+            }
+
+            function getBatActualText() {
+                return [state.batActualModelo, state.batActualEstado].filter(Boolean).join(' | ');
+            }
+
+            function getBatNuevaText() {
+                if (state.batMarca === '__OTRA__') return state.batNuevaManual;
+                return [state.batMarca, state.batModelo].filter(Boolean).join(' ');
+            }
+
+            function getImportePagoText() {
+                const imp = state.importe ? `${state.importe}€` : '';
+                return [imp, state.pago].filter(Boolean).join(' - ');
+            }
+
+            function buildInvestelText() {
+                const danosTxt = state.danos === 'Si se produce'
+                    ? (state.danosDetalle ? `Sí - ${state.danosDetalle}` : 'Sí se produce')
+                    : state.danos;
+                const radioTxt = state.radio === 'Con código'
+                    ? (state.radioDetalle ? `Con código - ${state.radioDetalle}` : 'Con código')
+                    : state.radio;
+
+                return [
+                    'CAMBIO DE BATERÍA',
+                    `•VEHÍCULO: ${getVehiculoText()}`,
+                    `•MATRICULA: ${(state.matricula || '').toUpperCase()}`,
+                    `•KM: ${state.km || ''}`,
+                    `•BAT.ACTUAL: ${getBatActualText()}`,
+                    `•ALTERNADOR: ${state.alternador || ''}`,
+                    `•CONSUMO(A): ${state.consumo || ''}`,
+                    `•FALLOS: ${state.fallos || ''}`,
+                    `•DAÑOS: ${danosTxt || ''}`,
+                    `•START-STOP: ${state.startstop || ''}`,
+                    `•CODIFICACIÓN: ${state.codificacion || ''}`,
+                    `•ELEVALUNAS: ${state.elevalunas || ''}`,
+                    `•ESPEJOS: ${state.espejos || ''}`,
+                    `•PORTÓN TRASERO: ${state.porton || ''}`,
+                    `•RADIO: ${radioTxt || ''}`,
+                    `•BAT NUEVA: ${getBatNuevaText()}`,
+                    `•IMPORTE Y MEDIO DE PAGO: ${getImportePagoText()}`
+                ].join('\n');
+            }
+
+            function updateUI() {
+                // Tipo vehículo
+                document.getElementById('btn-tipo-coche').classList.toggle('chip-active', state.tipo === 'Coche');
+                document.getElementById('btn-tipo-moto').classList.toggle('chip-active', state.tipo === 'Moto');
+                document.getElementById('lbl-vehiculo-preview').textContent = getVehiculoText();
+
+                // Inputs
+                document.getElementById('f-marca-manual').value = state.marcaManual || '';
+                document.getElementById('f-modelo-manual').value = state.modeloManual || '';
+                document.getElementById('f-matricula').value = state.matricula || '';
+                document.getElementById('f-km').value = state.km || '';
+                document.getElementById('f-bat-actual-modelo').value = state.batActualModelo || '';
+                document.getElementById('f-bat-actual-estado').value = state.batActualEstado || '';
+                document.getElementById('f-alternador').value = state.alternador || '';
+                document.getElementById('f-consumo').value = state.consumo || '';
+                document.getElementById('f-fallos').value = state.fallos || '';
+                document.getElementById('f-danos-detalle').value = state.danosDetalle || '';
+                document.getElementById('f-danos-detalle').classList.toggle('hidden', state.danos !== 'Si se produce');
+                document.getElementById('f-codificacion').value = state.codificacion || '';
+                document.getElementById('f-radio-detalle').value = state.radioDetalle || '';
+                document.getElementById('f-radio-detalle').classList.toggle('hidden', state.radio !== 'Con código');
+                document.getElementById('f-bat-nueva-manual').value = state.batNuevaManual || '';
+                document.getElementById('f-importe-num').value = state.importe || '';
+
+                // Botones toggle
+                document.querySelectorAll('[data-toggle]').forEach(btn => {
+                    const key = btn.dataset.toggle;
+                    const val = btn.dataset.val;
+                    btn.classList.toggle('chip-active', state[key] === val);
+                });
+
+                // Progreso
+                const checks = [
+                    Boolean(state.marca),
+                    Boolean(state.matricula),
+                    Boolean(state.km),
+                    Boolean(state.batActualModelo || state.batActualEstado),
+                    Boolean(state.alternador),
+                    Boolean(state.consumo),
+                    Boolean(state.fallos),
+                    Boolean(state.danos),
+                    Boolean(state.startstop),
+                    Boolean(state.codificacion),
+                    Boolean(state.elevalunas),
+                    Boolean(state.espejos),
+                    Boolean(state.porton),
+                    Boolean(state.radio),
+                    Boolean(getBatNuevaText()),
+                    Boolean(state.importe && state.pago)
+                ];
+                const done = checks.filter(Boolean).length;
+                document.getElementById('progress-text').textContent = `${done} / 16 completados`;
+                document.getElementById('progress-bar').style.width = `${Math.round((done / 16) * 100)}%`;
+
+                // Vista previa
+                document.getElementById('preview-text').textContent = buildInvestelText();
+                saveDraft();
+            }
+
+            // --- GUARDADO AUTOMÁTICO E HISTORIAL ---
+            function saveDraft() {
+                try {
+                    localStorage.setItem(DRAFT_KEY, JSON.stringify(state));
+                } catch (e) {}
+            }
+
+            function loadDraft() {
+                try {
+                    const raw = localStorage.getItem(DRAFT_KEY);
+                    if (raw) state = Object.assign(emptyState(), JSON.parse(raw));
+                } catch (e) {}
+            }
+
+            function getHistory() {
+                try {
+                    return JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+                } catch (e) {
+                    return [];
+                }
+            }
+
+            function saveHistory(list) {
+                try {
+                    localStorage.setItem(HISTORY_KEY, JSON.stringify(list));
+                } catch (e) {}
+                document.getElementById('history-count').textContent = list.length;
+            }
+
+            function addCurrentToHistory() {
+                const list = getHistory();
+                const entry = {
+                    id: Date.now(),
+                    date: new Date().toLocaleString('es-ES', { dateStyle: 'short', timeStyle: 'short' }),
+                    vehiculo: getVehiculoText(),
+                    matricula: (state.matricula || 'SIN MATRÍCULA').toUpperCase(),
+                    importe: getImportePagoText(),
+                    text: buildInvestelText(),
+                    data: Object.assign({}, state)
+                };
+                list.unshift(entry);
+                saveHistory(list);
+                showToast('Guardado en historial');
+            }
+
+            function renderHistory() {
+                const list = getHistory();
+                const container = document.getElementById('history-list');
+                const empty = document.getElementById('history-empty');
+                document.getElementById('history-count').textContent = list.length;
+                if (!list.length) {
+                    container.innerHTML = '';
+                    empty.classList.remove('hidden');
+                    return;
+                }
+                empty.classList.add('hidden');
+                container.innerHTML = list.map(item => `
+                    <div class="bg-white border border-brandBorder rounded-2xl p-3.5 shadow-sm space-y-2">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="text-sm font-extrabold text-brandDark">${item.matricula} · ${item.vehiculo}</div>
+                                <div class="text-[11px] font-semibold text-slate-400">${item.date}${item.importe ? ` · ${item.importe}` : ''}</div>
+                            </div>
+                            <button type="button" data-del="${item.id}" class="text-xs font-bold text-red-500 px-2 py-1 rounded-lg bg-red-50">Borrar</button>
+                        </div>
+                        <div class="flex gap-2">
+                            <button type="button" data-copy-hist="${item.id}" class="flex-1 py-2 rounded-xl bg-brandEmerald text-black font-bold text-xs active:scale-95 transition">Copiar</button>
+                            <button type="button" data-load-hist="${item.id}" class="flex-1 py-2 rounded-xl bg-brandBg border border-brandBorder text-brandDark font-bold text-xs active:scale-95 transition">Cargar en parte</button>
+                        </div>
+                    </div>
+                `).join('');
+
+                container.querySelectorAll('[data-del]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const id = Number(btn.dataset.del);
+                        saveHistory(getHistory().filter(x => x.id !== id));
+                        renderHistory();
+                    });
+                });
+                container.querySelectorAll('[data-copy-hist]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const item = getHistory().find(x => x.id === Number(btn.dataset.copyHist));
+                        if (item) copyText(item.text);
+                    });
+                });
+                container.querySelectorAll('[data-load-hist]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const item = getHistory().find(x => x.id === Number(btn.dataset.loadHist));
+                        if (item && item.data) {
+                            state = Object.assign(emptyState(), item.data);
+                            populateVehicleBrands();
+                            populateBatteryBrands();
+                            updateUI();
+                            switchTab('form');
+                            showToast('Parte cargado');
+                        }
+                    });
+                });
+            }
+
+            // --- COPIAR AL PORTAPAPELES (COMPATIBLE IFRAME / ANDROID) ---
+            function copyText(text) {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.left = '-9999px';
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('¡Copiado para Investelmobile!');
+                } catch (e) {
+                    showToast('Error al copiar', 'warn');
+                }
+                document.body.removeChild(ta);
+            }
+
+            // --- EVENTOS ---
+            document.getElementById('tab-form').addEventListener('click', () => switchTab('form'));
+            document.getElementById('tab-history').addEventListener('click', () => switchTab('history'));
+
+            document.getElementById('btn-tipo-coche').addEventListener('click', () => {
+                if (state.tipo === 'Coche') return;
+                state.tipo = 'Coche';
+                state.marca = ''; state.modelo = ''; state.batMarca = ''; state.batModelo = '';
+                populateVehicleBrands();
+                populateBatteryBrands();
+                updateUI();
+            });
+            document.getElementById('btn-tipo-moto').addEventListener('click', () => {
+                if (state.tipo === 'Moto') return;
+                state.tipo = 'Moto';
+                state.marca = ''; state.modelo = ''; state.batMarca = ''; state.batModelo = '';
+                populateVehicleBrands();
+                populateBatteryBrands();
+                updateUI();
+            });
+
+            document.getElementById('f-marca').addEventListener('change', (e) => {
+                state.marca = e.target.value;
+                state.modelo = '';
+                populateVehicleModels();
+                document.getElementById('f-marca-manual').classList.toggle('hidden', state.marca !== '__OTRA__');
+                updateUI();
+            });
+            document.getElementById('f-modelo').addEventListener('change', (e) => {
+                state.modelo = e.target.value;
+                document.getElementById('f-modelo-manual').classList.toggle('hidden', state.modelo !== '__OTRO__');
+                updateUI();
+            });
+
+            document.getElementById('f-bat-marca').addEventListener('change', (e) => {
+                state.batMarca = e.target.value;
+                state.batModelo = '';
+                document.getElementById('f-bat-nueva-manual').classList.toggle('hidden', state.batMarca !== '__OTRA__');
+                populateBatteryModels();
+                updateUI();
+            });
+            document.getElementById('f-bat-modelo').addEventListener('change', (e) => {
+                state.batModelo = e.target.value;
+                const opt = e.target.selectedOptions[0];
+                if (opt && opt.dataset.price) {
+                    state.importe = String(Math.round(Number(opt.dataset.price)));
+                    showToast(`Importe automático: ${state.importe}€`);
+                }
+                updateUI();
+            });
+
+            // Inputs de texto
+            const bindings = [
+                ['f-marca-manual', 'marcaManual'],
+                ['f-modelo-manual', 'modeloManual'],
+                ['f-matricula', 'matricula'],
+                ['f-km', 'km'],
+                ['f-bat-actual-modelo', 'batActualModelo'],
+                ['f-bat-actual-estado', 'batActualEstado'],
+                ['f-alternador', 'alternador'],
+                ['f-consumo', 'consumo'],
+                ['f-fallos', 'fallos'],
+                ['f-danos-detalle', 'danosDetalle'],
+                ['f-codificacion', 'codificacion'],
+                ['f-radio-detalle', 'radioDetalle'],
+                ['f-bat-nueva-manual', 'batNuevaManual'],
+                ['f-importe-num', 'importe']
+            ];
+            bindings.forEach(([id, key]) => {
+                document.getElementById(id).addEventListener('input', (e) => {
+                    state[key] = e.target.value;
+                    updateUI();
+                });
+            });
+
+            // Botones rápidos (rellenan input)
+            document.querySelectorAll('[data-quick]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const targetId = btn.dataset.quick;
+                    const val = btn.dataset.val;
+                    const input = document.getElementById(targetId);
+                    input.value = val;
+                    input.dispatchEvent(new Event('input'));
+                });
+            });
+
+            // Botones toggle (Sí / No / OK / etc.)
+            document.querySelectorAll('[data-toggle]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const key = btn.dataset.toggle;
+                    const val = btn.dataset.val;
+                    state[key] = state[key] === val ? '' : val;
+                    updateUI();
+                });
+            });
+
+            // Acciones principales
+            document.getElementById('btn-copy-main').addEventListener('click', () => copyText(buildInvestelText()));
+            document.getElementById('btn-save-history').addEventListener('click', addCurrentToHistory);
+
+            document.getElementById('btn-reset-form').addEventListener('click', () => {
+                openConfirm('Limpiar parte', '¿Seguro que quieres borrar todos los campos del parte actual?', () => {
+                    state = emptyState();
+                    populateVehicleBrands();
+                    populateBatteryBrands();
+                    updateUI();
+                    showToast('Parte limpio');
+                });
+            });
+
+            document.getElementById('btn-clear-history').addEventListener('click', () => {
+                openConfirm('Vaciar historial', 'Se eliminarán todos los servicios guardados en este dispositivo.', () => {
+                    saveHistory([]);
+                    renderHistory();
+                    showToast('Historial vaciado');
+                });
+            });
+
+            document.getElementById('confirm-cancel').addEventListener('click', closeConfirm);
+            document.getElementById('confirm-ok').addEventListener('click', () => {
+                if (confirmCallback) confirmCallback();
+                closeConfirm();
+            });
+
+            // --- INICIALIZACIÓN ---
+            loadDraft();
+            document.getElementById('history-count').textContent = getHistory().length;
+            populateVehicleBrands();
+            populateBatteryBrands();
+            updateUI();
+        })();
+    </script>
+</body>
+</html>
