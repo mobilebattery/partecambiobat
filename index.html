@@ -4,13 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="#8cc61e">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="Cambio Batería">
     <meta name="mobile-web-app-capable" content="yes">
-    <link rel="icon" type="image/svg+xml" href="icon.svg">
-    <link rel="apple-touch-icon" href="icon.svg">
-    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="./icon.svg">
+    <link rel="manifest" href="./manifest.json">
     <title>Parte Cambio de Batería - bateriasadomicilio.es</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -88,6 +84,8 @@
                     </svg>
                     <span class="hidden sm:inline">Instalar</span>
                 </button>
+            <!-- Pestañas Parte / Historial -->
+            <div class="flex items-center gap-1.5 shrink-0">
                 <div class="flex items-center bg-brandBg border border-brandBorder rounded-xl p-0.5">
                     <button id="tab-form" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-brandEmerald text-black transition">
                         Parte
@@ -375,24 +373,6 @@
             <div class="flex gap-2 justify-end">
                 <button id="confirm-cancel" type="button" class="px-3.5 py-2 rounded-xl bg-brandBg border border-brandBorder text-brandDark text-xs font-bold active:scale-95 transition">Cancelar</button>
                 <button id="confirm-ok" type="button" class="px-3.5 py-2 rounded-xl bg-red-600 text-white text-xs font-bold active:scale-95 transition">Sí, confirmar</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal de instalación para iOS / Navegadores sin prompt automático -->
-    <div id="install-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-xs p-4">
-        <div class="bg-white border border-brandBorder rounded-2xl p-5 max-w-xs w-full shadow-2xl space-y-3">
-            <h3 class="text-base font-extrabold text-brandDark">Instalar aplicación</h3>
-            <p id="install-modal-text" class="text-xs text-slate-600 leading-relaxed">
-                En <strong>iPhone/iPad (Safari)</strong>:<br>
-                1. Pulsa el botón <strong>Compartir</strong>.<br>
-                2. Baja y pulsa <strong>«Añadir a pantalla de inicio»</strong>.<br>
-                3. Pulsa <strong>Añadir</strong>.<br><br>
-                En <strong>Android (Chrome)</strong>:<br>
-                Pulsa el menú <strong>⋮</strong> y selecciona <strong>«Instalar aplicación»</strong> o <strong>«Añadir a pantalla de inicio»</strong>.
-            </p>
-            <div class="flex justify-end">
-                <button id="install-modal-close" type="button" class="px-4 py-2 rounded-xl bg-brandEmerald text-black text-xs font-extrabold active:scale-95 transition">Entendido</button>
             </div>
         </div>
     </div>
@@ -1092,46 +1072,6 @@
                 }
                 document.body.removeChild(ta);
             }
-
-            // --- INSTALACIÓN PWA ---
-            let deferredPrompt = null;
-            const installBtn = document.getElementById('btn-install-pwa');
-            const installModal = document.getElementById('install-modal');
-
-            // Ocultar botón si ya se está ejecutando instalada (standalone)
-            if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
-                installBtn.classList.add('hidden');
-            }
-
-            window.addEventListener('beforeinstallprompt', (e) => {
-                e.preventDefault();
-                deferredPrompt = e;
-            });
-
-            window.addEventListener('appinstalled', () => {
-                deferredPrompt = null;
-                installBtn.classList.add('hidden');
-                showToast('¡Aplicación instalada!');
-            });
-
-            installBtn.addEventListener('click', async () => {
-                if (deferredPrompt) {
-                    deferredPrompt.prompt();
-                    const { outcome } = await deferredPrompt.userChoice;
-                    if (outcome === 'accepted') {
-                        deferredPrompt = null;
-                        installBtn.classList.add('hidden');
-                    }
-                } else {
-                    installModal.classList.remove('hidden');
-                    installModal.classList.add('flex');
-                }
-            });
-
-            document.getElementById('install-modal-close').addEventListener('click', () => {
-                installModal.classList.add('hidden');
-                installModal.classList.remove('flex');
-            });
 
             // Registro de Service Worker real (sw.js) en GitHub Pages / https
             if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
