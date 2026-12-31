@@ -214,7 +214,7 @@
             </section>
 
             <!-- 9. START-STOP -->
-            <section class="bg-white border border-brandBorder rounded-2xl p-3.5 shadow-sm space-y-2">
+            <section class="car-only bg-white border border-brandBorder rounded-2xl p-3.5 shadow-sm space-y-2">
                 <label class="block text-xs font-extrabold uppercase tracking-wide text-brandDark">9. Start-Stop</label>
                 <div class="grid grid-cols-2 gap-2">
                     <button type="button" data-toggle="startstop" data-val="Sí" class="py-2.5 rounded-xl border border-brandBorder bg-brandCardLight text-xs font-bold text-brandDark active:scale-95 transition">Sí</button>
@@ -223,7 +223,7 @@
             </section>
 
             <!-- 10. CODIFICACIÓN -->
-            <section class="bg-white border border-brandBorder rounded-2xl p-3.5 shadow-sm space-y-2">
+            <section class="car-only bg-white border border-brandBorder rounded-2xl p-3.5 shadow-sm space-y-2">
                 <label class="block text-xs font-extrabold uppercase tracking-wide text-brandDark">10. Codificación</label>
                 <div class="flex flex-wrap gap-1.5">
                     <button type="button" data-quick="f-codificacion" data-val="OK" class="px-4 py-1.5 rounded-lg border border-brandBorder bg-brandCardLight text-xs font-semibold text-brandDark active:scale-95 transition">OK</button>
@@ -232,7 +232,7 @@
             </section>
 
             <!-- 11. ELEVALUNAS (Sistema Confort) -->
-            <section class="bg-white border border-brandBorder rounded-2xl p-3.5 shadow-sm space-y-2">
+            <section class="car-only bg-white border border-brandBorder rounded-2xl p-3.5 shadow-sm space-y-2">
                 <label class="block text-xs font-extrabold uppercase tracking-wide text-brandDark">11. Elevalunas (Sistema Confort)</label>
                 <div class="grid grid-cols-2 gap-2">
                     <button type="button" data-toggle="elevalunas" data-val="OK" class="py-2.5 rounded-xl border border-brandBorder bg-brandCardLight text-xs font-bold text-brandDark active:scale-95 transition">OK</button>
@@ -241,7 +241,7 @@
             </section>
 
             <!-- 12. ESPEJOS PLEGABLES -->
-            <section class="bg-white border border-brandBorder rounded-2xl p-3.5 shadow-sm space-y-2">
+            <section class="car-only bg-white border border-brandBorder rounded-2xl p-3.5 shadow-sm space-y-2">
                 <label class="block text-xs font-extrabold uppercase tracking-wide text-brandDark">12. Espejos Plegables</label>
                 <div class="grid grid-cols-3 gap-1.5">
                     <button type="button" data-toggle="espejos" data-val="OK" class="py-2.5 rounded-xl border border-brandBorder bg-brandCardLight text-xs font-bold text-brandDark active:scale-95 transition">Sí - OK</button>
@@ -251,7 +251,7 @@
             </section>
 
             <!-- 13. PORTÓN TRASERO ELÉCTRICO -->
-            <section class="bg-white border border-brandBorder rounded-2xl p-3.5 shadow-sm space-y-2">
+            <section class="car-only bg-white border border-brandBorder rounded-2xl p-3.5 shadow-sm space-y-2">
                 <label class="block text-xs font-extrabold uppercase tracking-wide text-brandDark">13. Portón Trasero Eléctrico</label>
                 <div class="grid grid-cols-2 gap-2">
                     <button type="button" data-toggle="porton" data-val="Sí - OK" class="py-2.5 rounded-xl border border-brandBorder bg-brandCardLight text-xs font-bold text-brandDark active:scale-95 transition">Sí - OK</button>
@@ -260,7 +260,7 @@
             </section>
 
             <!-- 14. RADIO -->
-            <section class="bg-white border border-brandBorder rounded-2xl p-3.5 shadow-sm space-y-2">
+            <section class="car-only bg-white border border-brandBorder rounded-2xl p-3.5 shadow-sm space-y-2">
                 <label class="block text-xs font-extrabold uppercase tracking-wide text-brandDark">14. Radio</label>
                 <div class="grid grid-cols-2 gap-2">
                     <button type="button" data-toggle="radio" data-val="OK" class="py-2.5 rounded-xl border border-brandBorder bg-brandCardLight text-xs font-bold text-brandDark active:scale-95 transition">OK</button>
@@ -873,7 +873,7 @@
                     ? (state.radioDetalle ? `Con código - ${state.radioDetalle}` : 'Con código')
                     : state.radio;
 
-                return [
+                const lines = [
                     'CAMBIO DE BATERÍA',
                     `•VEHÍCULO: ${getVehiculoText()}`,
                     `•MATRICULA: ${(state.matricula || '').toUpperCase()}`,
@@ -882,22 +882,38 @@
                     `•ALTERNADOR: ${state.alternador || ''}`,
                     `•CONSUMO(A): ${state.consumo || ''}`,
                     `•FALLOS: ${state.fallos || ''}`,
-                    `•DAÑOS: ${danosTxt || ''}`,
-                    `•START-STOP: ${state.startstop || ''}`,
-                    `•CODIFICACIÓN: ${state.codificacion || ''}`,
-                    `•ELEVALUNAS: ${state.elevalunas || ''}`,
-                    `•ESPEJOS: ${state.espejos || ''}`,
-                    `•PORTÓN TRASERO: ${state.porton || ''}`,
-                    `•RADIO: ${radioTxt || ''}`,
+                    `•DAÑOS: ${danosTxt || ''}`
+                ];
+
+                if (state.tipo !== 'Moto') {
+                    lines.push(
+                        `•START-STOP: ${state.startstop || ''}`,
+                        `•CODIFICACIÓN: ${state.codificacion || ''}`,
+                        `•ELEVALUNAS: ${state.elevalunas || ''}`,
+                        `•ESPEJOS: ${state.espejos || ''}`,
+                        `•PORTÓN TRASERO: ${state.porton || ''}`,
+                        `•RADIO: ${radioTxt || ''}`
+                    );
+                }
+
+                lines.push(
                     `•BAT NUEVA: ${getBatNuevaText()}`,
                     `•IMPORTE Y MEDIO DE PAGO: ${getImportePagoText()}`
-                ].join('\n');
+                );
+
+                return lines.join('\n');
             }
 
             function updateUI() {
-                document.getElementById('btn-tipo-coche').classList.toggle('chip-active', state.tipo === 'Coche');
-                document.getElementById('btn-tipo-moto').classList.toggle('chip-active', state.tipo === 'Moto');
+                const isMoto = state.tipo === 'Moto';
+                document.getElementById('btn-tipo-coche').classList.toggle('chip-active', !isMoto);
+                document.getElementById('btn-tipo-moto').classList.toggle('chip-active', isMoto);
                 document.getElementById('lbl-vehiculo-preview').textContent = getVehiculoText();
+
+                // Mostrar u ocultar secciones exclusivas de coche
+                document.querySelectorAll('.car-only').forEach(el => {
+                    el.classList.toggle('hidden', isMoto);
+                });
 
                 document.getElementById('f-marca-manual').value = state.marcaManual || '';
                 document.getElementById('f-modelo-manual').value = state.modeloManual || '';
@@ -930,19 +946,29 @@
                     Boolean(state.alternador),
                     Boolean(state.consumo),
                     Boolean(state.fallos),
-                    Boolean(state.danos),
-                    Boolean(state.startstop),
-                    Boolean(state.codificacion),
-                    Boolean(state.elevalunas),
-                    Boolean(state.espejos),
-                    Boolean(state.porton),
-                    Boolean(state.radio),
+                    Boolean(state.danos)
+                ];
+
+                if (!isMoto) {
+                    checks.push(
+                        Boolean(state.startstop),
+                        Boolean(state.codificacion),
+                        Boolean(state.elevalunas),
+                        Boolean(state.espejos),
+                        Boolean(state.porton),
+                        Boolean(state.radio)
+                    );
+                }
+
+                checks.push(
                     Boolean(getBatNuevaText()),
                     Boolean(state.importe && state.pago)
-                ];
+                );
+
+                const total = checks.length;
                 const done = checks.filter(Boolean).length;
-                document.getElementById('progress-text').textContent = `${done} / 16 completados`;
-                document.getElementById('progress-bar').style.width = `${Math.round((done / 16) * 100)}%`;
+                document.getElementById('progress-text').textContent = `${done} / ${total} completados`;
+                document.getElementById('progress-bar').style.width = `${Math.round((done / total) * 100)}%`;
 
                 document.getElementById('preview-text').textContent = buildInvestelText();
                 saveDraft();
